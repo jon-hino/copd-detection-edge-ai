@@ -1,0 +1,10 @@
+{
+    "model": "ast",
+    "dataset": "icbhi",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.0001,
+    "seed": 42,
+    "patience": 5,
+    "run_name": "ast_smoke_test"
+}

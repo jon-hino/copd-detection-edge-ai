@@ -1,0 +1,10 @@
+{
+    "model": "efficientat",
+    "dataset": "combined",
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seed": 42,
+    "patience": 5,
+    "run_name": "efficientat_combined"
+}
