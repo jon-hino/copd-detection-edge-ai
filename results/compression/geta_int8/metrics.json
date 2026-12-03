@@ -1,0 +1,156 @@
+{
+  "name": "geta_int8",
+  "format": "onnx",
+  "artifact": "results/compression/geta_int8/lean_geta_int8.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.6096440872560276,
+  "macro_f1": 0.5932232258631678,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.4626624783496677,
+    0.6856570137066538
+  ],
+  "auroc": 0.604250709696698,
+  "sensitivity": 0.7308488612836439,
+  "specificity": 0.4587628865979381,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.4587628865979381,
+      "specificity": 0.7308488612836439
+    },
+    "1": {
+      "sensitivity": 0.7308488612836439,
+      "specificity": 0.4587628865979381
+    }
+  },
+  "confusion_matrix": [
+    [
+      178,
+      210
+    ],
+    [
+      130,
+      353
+    ]
+  ],
+  "predicted_positive_rate": 0.6463834672789897,
+  "file_size_bytes": 125226,
+  "host_cpu_latency_ms_onnxruntime_1thread": 6.567100004758686,
+  "params_total": 70218,
+  "params_nonzero": 69153,
+  "flops": 50314864,
+  "flops_sparse_theoretical": 50295715,
+  "bops": 47544679.0,
+  "bops_sparse_theoretical": 47543482.1610652,
+  "weight_bytes_dense": 97098,
+  "weight_bytes_sparse_theoretical": 96033,
+  "layers": [
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8960,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/cnn.0.1/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 159,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.99375,
+      "bops": 180864.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/fc1.1/Gemm",
+      "type": "Gemm",
+      "flops": 60928,
+      "params": 60984,
+      "nonzero": 59920,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9825528007346189,
+      "bops": 3808.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/fc2.1/Gemm",
+      "type": "Gemm",
+      "flops": 112,
+      "params": 114,
+      "nonzero": 114,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 1.0,
+      "bops": 7.0
+    }
+  ],
+  "method": "GETA (QASSO) joint structured pruning, 50% group sparsity, bit range locked to 8 -> INT8 QDQ ONNX",
+  "arch": {
+    "conv_channels": 16,
+    "lstm_hidden": 32,
+    "fc1_units": 56,
+    "fc1_inputs": 1088
+  },
+  "geta_learned_bits": {
+    "cnn.0": {
+      "weight_bits": 8,
+      "activation_bits": 7,
+      "weight_bits_raw": 7.9999999607819685,
+      "activation_bits_raw": 7.000000027968843,
+      "d_quant_wt": 0.0028773148078471422,
+      "q_m_wt": 0.3654189705848694,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.007506201043725014,
+      "q_m_act": 0.4728906750679016,
+      "t_quant_act": 1.0
+    },
+    "fc1": {
+      "weight_bits": 8,
+      "activation_bits": 5,
+      "weight_bits_raw": 7.999999949227184,
+      "activation_bits_raw": 5.000000016901501,
+      "d_quant_wt": 0.0011887794826179743,
+      "q_m_wt": 0.15097498893737793,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.009937094524502754,
+      "q_m_act": 0.14905641973018646,
+      "t_quant_act": 1.0
+    },
+    "fc2": {
+      "weight_bits": 8,
+      "activation_bits": 7,
+      "weight_bits_raw": 8.00000001072583,
+      "activation_bits_raw": 6.999999992743306,
+      "d_quant_wt": 0.0009786644950509071,
+      "q_m_wt": 0.12429039180278778,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.004339574370533228,
+      "q_m_act": 0.2733931839466095,
+      "t_quant_act": 1.0
+    },
+    "lstm": {
+      "weight_bits": 32,
+      "activation_bits": 32,
+      "note": "not quantized: GETA has no LSTM quantizer"
+    }
+  },
+  "ops_left_float32": [
+    "AveragePool",
+    "LSTM",
+    "Transpose",
+    "Unsqueeze"
+  ],
+  "geta_simulation_macro_f1": 0.5952246078711749,
+  "note": "GETA's oto.construct_subnet() output does not run on this architecture; the groups GETA zeroed were sliced with prune.py. GETA cannot prune or quantize the LSTM. The export keeps GETA's learned input clips (ONNX Clip) in front of conv/fc1/fc2."
+}

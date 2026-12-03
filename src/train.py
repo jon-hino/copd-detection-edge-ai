@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import random
 import json
 from pathlib import Path
@@ -22,7 +22,8 @@ from models.resnet import get_resnet18_pretrained
 from models.efficientat import get_efficientat
 from models.ast import get_ast
 from models.lean import LEAN
-
+from models.ast_pretrained import get_ast_pretrained
+from models.ssast import get_ssast_tiny, get_ssast_small, get_ssast_base
 
 # Sets random seed
 def set_seed(seed):
@@ -135,7 +136,7 @@ def main():
 
     parser.add_argument(
         "--model",
-        choices=["resnet", "efficientat", "ast", "lean"],
+        choices=["resnet", "efficientat", "ast", "lean", "ast_pretrained", "ssast_tiny", "ssast_small", "ssast_base"],
         default="resnet"
     )
 
@@ -244,6 +245,18 @@ def main():
 
     elif args.model == "lean":
         model = LEAN()
+
+    elif args.model == "ast_pretrained":
+        model = get_ast_pretrained()
+
+    elif args.model == "ssast_tiny":
+        model = get_ssast_tiny()    
+
+    elif args.model == "ssast_small":
+        model = get_ssast_small()
+
+    elif args.model == "ssast_base":
+        model = get_ssast_base()
 
     model = model.to(device)
 

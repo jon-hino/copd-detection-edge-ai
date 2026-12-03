@@ -1,0 +1,110 @@
+{
+  "name": "hybrid_moe_expert1",
+  "format": "onnx",
+  "artifact": "results/compression/hybrid_moe/expert1/lean_expert_int8.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.5717566016073479,
+  "macro_f1": 0.5664903092370818,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.43784968258169144,
+    0.6689966775514657
+  ],
+  "auroc": 0.6070281317367825,
+  "sensitivity": 0.6149068322981367,
+  "specificity": 0.5180412371134021,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.5180412371134021,
+      "specificity": 0.6149068322981367
+    },
+    "1": {
+      "sensitivity": 0.6149068322981367,
+      "specificity": 0.5180412371134021
+    }
+  },
+  "confusion_matrix": [
+    [
+      201,
+      187
+    ],
+    [
+      186,
+      297
+    ]
+  ],
+  "predicted_positive_rate": 0.5556831228473019,
+  "file_size_bytes": 203561,
+  "host_cpu_latency_ms_onnxruntime_1thread": 7.114299980457872,
+  "params_total": 148770,
+  "params_nonzero": 59905,
+  "flops": 50393344,
+  "flops_sparse_theoretical": 45253431,
+  "bops": 47549584.0,
+  "bops_sparse_theoretical": 42644634.060562134,
+  "weight_bytes_dense": 175650,
+  "weight_bytes_sparse_theoretical": 84010,
+  "layers": [
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 151,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.94375,
+      "bops": 180864.0
+    },
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8035,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 0.8967633928571429,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 51498,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.36944731404958675,
+      "bops": 8704.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 221,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8565891472868217,
+      "bops": 16.0
+    }
+  ],
+  "method": "MoE expert 1: Hybrid prune+QAT trained without patient fold 1",
+  "layer_sparsity": {
+    "conv.weight": 0.0625,
+    "fc1.weight": 0.6311322450637817,
+    "fc2.weight": 0.14453125,
+    "lstm.weight_ih_l0": 0.09375,
+    "lstm.weight_hh_l0": 0.109375,
+    "lstm.weight_ih_l0_reverse": 0.09375,
+    "lstm.weight_hh_l0_reverse": 0.110595703125,
+    "global": 0.5999851463757157
+  },
+  "train_chunks": 3374
+}

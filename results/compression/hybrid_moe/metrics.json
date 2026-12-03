@@ -1,0 +1,233 @@
+{
+  "name": "hybrid_moe",
+  "format": "onnx",
+  "artifact": "results/compression/hybrid_moe/lean_hybrid_moe.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.6153846153846154,
+  "macro_f1": 0.6125882110825649,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.4865910410214068,
+    0.7262221535380156
+  ],
+  "auroc": 0.6254722417877954,
+  "sensitivity": 0.6314699792960663,
+  "specificity": 0.595360824742268,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.595360824742268,
+      "specificity": 0.6314699792960663
+    },
+    "1": {
+      "sensitivity": 0.6314699792960663,
+      "specificity": 0.595360824742268
+    }
+  },
+  "confusion_matrix": [
+    [
+      231,
+      157
+    ],
+    [
+      178,
+      305
+    ]
+  ],
+  "predicted_positive_rate": 0.5304247990815155,
+  "file_size_bytes": 622034,
+  "host_cpu_latency_ms_onnxruntime_1thread": 20.0605999561958,
+  "params_total": 450473,
+  "params_nonzero": 183878,
+  "flops": 151184176,
+  "flops_sparse_theoretical": 135911586,
+  "bops": 142652896.0,
+  "bops_sparse_theoretical": 128051305.54379798,
+  "weight_bytes_dense": 543602,
+  "weight_bytes_sparse_theoretical": 268745,
+  "layers": [
+    {
+      "name": "Conv_0",
+      "onnx_node": "e0_/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 152,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.95,
+      "bops": 180864.0
+    },
+    {
+      "name": "LSTM_0",
+      "onnx_node": "e0_/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8044,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 0.8977678571428571,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "e0_/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 51486,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.3693612258953168,
+      "bops": 8704.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "e0_/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 223,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8643410852713178,
+      "bops": 16.0
+    },
+    {
+      "name": "Conv_1",
+      "onnx_node": "e1_/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 151,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.94375,
+      "bops": 180864.0
+    },
+    {
+      "name": "LSTM_1",
+      "onnx_node": "e1_/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8035,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 0.8967633928571429,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Gemm_2",
+      "onnx_node": "e1_/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 51498,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.36944731404958675,
+      "bops": 8704.0
+    },
+    {
+      "name": "Gemm_3",
+      "onnx_node": "e1_/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 221,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8565891472868217,
+      "bops": 16.0
+    },
+    {
+      "name": "Conv_2",
+      "onnx_node": "e2_/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 152,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.95,
+      "bops": 180864.0
+    },
+    {
+      "name": "LSTM_2",
+      "onnx_node": "e2_/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8047,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 0.8981026785714286,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Gemm_4",
+      "onnx_node": "e2_/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 51483,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.3693397038567493,
+      "bops": 8704.0
+    },
+    {
+      "name": "Gemm_5",
+      "onnx_node": "e2_/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 223,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8643410852713178,
+      "bops": 16.0
+    },
+    {
+      "name": "Gemm_6",
+      "onnx_node": "g_/body/body.0/Gemm",
+      "type": "Gemm",
+      "flops": 4096,
+      "params": 4112,
+      "nonzero": 4112,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 4096.0
+    },
+    {
+      "name": "Gemm_7",
+      "onnx_node": "g_/h/Gemm",
+      "type": "Gemm",
+      "flops": 48,
+      "params": 51,
+      "nonzero": 51,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 48.0
+    }
+  ],
+  "method": "Hybrid Compression full MoE: 3 prune+QAT INT8 experts (different patient subsets and seeds) + top-2 gate",
+  "flash_kb_total": 607.455078125,
+  "expert_file_kb": [
+    198.7900390625,
+    198.7900390625,
+    198.78125
+  ],
+  "expert_test_macro_f1": [
+    0.5368259312703757,
+    0.5664903092370818,
+    0.5957767722473605
+  ],
+  "gate_params_inference": 4163,
+  "deployable": "no",
+  "not_deployable_reason": "needs all experts plus the gate in flash and runs one full inference (including the 5000-step LSTM) per expert: 3x flash and 3x compute for one prediction"
+}

@@ -1,0 +1,150 @@
+{
+  "name": "geta_mixed",
+  "format": "pytorch fake-quant simulation",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.5832376578645235,
+  "macro_f1": 0.5721847637681807,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.44221650393769113,
+    0.6672576715568838
+  ],
+  "auroc": 0.5966148001109901,
+  "sensitivity": 0.6708074534161491,
+  "specificity": 0.4742268041237113,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.4742268041237113,
+      "specificity": 0.6708074534161491
+    },
+    "1": {
+      "sensitivity": 0.6708074534161491,
+      "specificity": 0.4742268041237113
+    }
+  },
+  "confusion_matrix": [
+    [
+      184,
+      204
+    ],
+    [
+      159,
+      324
+    ]
+  ],
+  "predicted_positive_rate": 0.6061997703788748,
+  "artifact": null,
+  "file_size_bytes": null,
+  "host_cpu_latency_ms_onnxruntime_1thread": null,
+  "params_total": 70218,
+  "params_nonzero": 70209,
+  "flops": 50314864,
+  "flops_sparse_theoretical": 50296770,
+  "bops": 47479887.90625,
+  "bops_sparse_theoretical": 47479145.92514348,
+  "weight_bytes_dense": 66538,
+  "weight_bytes_sparse_theoretical": 66533,
+  "layers": [
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8960,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/cnn.0.1/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 159,
+      "w_bits": 6,
+      "a_bits": 7,
+      "density": 0.99375,
+      "bops": 118692.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/fc1.1/Gemm",
+      "type": "Gemm",
+      "flops": 60928,
+      "params": 60984,
+      "nonzero": 60976,
+      "w_bits": 4,
+      "a_bits": 5,
+      "density": 0.9998688180506362,
+      "bops": 1190.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/fc2.1/Gemm",
+      "type": "Gemm",
+      "flops": 112,
+      "params": 114,
+      "nonzero": 114,
+      "w_bits": 6,
+      "a_bits": 9,
+      "density": 1.0,
+      "bops": 5.90625
+    }
+  ],
+  "method": "GETA (QASSO) joint structured pruning, 50% group sparsity, weight bits projected 16 -> [4, 8], learned non-linear quantizer",
+  "arch": {
+    "conv_channels": 16,
+    "lstm_hidden": 32,
+    "fc1_units": 56,
+    "fc1_inputs": 1088
+  },
+  "geta_learned_bits": {
+    "cnn.0": {
+      "weight_bits": 6,
+      "activation_bits": 7,
+      "weight_bits_raw": 5.999999989251644,
+      "activation_bits_raw": 7.000000049509873,
+      "d_quant_wt": 0.015154700726270676,
+      "q_m_wt": 0.3932996094226837,
+      "t_quant_wt": 0.8095484375953674,
+      "d_quant_act": 0.007654191926121712,
+      "q_m_act": 0.486245334148407,
+      "t_quant_act": 1.0115458965301514
+    },
+    "fc1": {
+      "weight_bits": 4,
+      "activation_bits": 5,
+      "weight_bits_raw": 4.000000037640746,
+      "activation_bits_raw": 4.999999942718764,
+      "d_quant_wt": 0.08770985156297684,
+      "q_m_wt": 0.15235568583011627,
+      "t_quant_wt": 0.2592618465423584,
+      "d_quant_act": 0.01006869412958622,
+      "q_m_act": 0.1288725733757019,
+      "t_quant_act": 0.9225659370422363
+    },
+    "fc2": {
+      "weight_bits": 6,
+      "activation_bits": 9,
+      "weight_bits_raw": 5.999999890613636,
+      "activation_bits_raw": 9.000000033119218,
+      "d_quant_wt": 0.00763971172273159,
+      "q_m_wt": 0.12914277613162994,
+      "t_quant_wt": 0.7037240862846375,
+      "d_quant_act": 0.0007381319301202893,
+      "q_m_act": 0.1715276539325714,
+      "t_quant_act": 0.9473137855529785
+    },
+    "lstm": {
+      "weight_bits": 32,
+      "activation_bits": 32,
+      "note": "not quantized: GETA has no LSTM quantizer"
+    }
+  },
+  "deployable": "no",
+  "not_deployable_reason": "per-layer sub-8-bit weights from a learned non-linear quantizer; no MCU INT8 kernel (CMSIS-NN / X-CUBE-AI / Neural-ART) executes them. Size is theoretical (params x bits / 8); accuracy is GETA's fake-quant simulation."
+}

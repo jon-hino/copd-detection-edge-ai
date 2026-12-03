@@ -1,0 +1,106 @@
+{
+  "name": "prune70_int8_fp32",
+  "format": "onnx",
+  "artifact": "results/compression/prune70_int8/lean_pruned_fp32.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.5866819747416763,
+  "macro_f1": 0.5701124211680834,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.43952307918712635,
+    0.6616666602280499
+  ],
+  "auroc": 0.608839725939681,
+  "sensitivity": 0.7060041407867494,
+  "specificity": 0.4381443298969072,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.4381443298969072,
+      "specificity": 0.7060041407867494
+    },
+    "1": {
+      "sensitivity": 0.7060041407867494,
+      "specificity": 0.4381443298969072
+    }
+  },
+  "confusion_matrix": [
+    [
+      170,
+      218
+    ],
+    [
+      142,
+      341
+    ]
+  ],
+  "predicted_positive_rate": 0.6417910447761194,
+  "file_size_bytes": 66048,
+  "host_cpu_latency_ms_onnxruntime_1thread": 3.8254999672062695,
+  "params_total": 14126,
+  "params_nonzero": 14126,
+  "flops": 6917316,
+  "flops_sparse_theoretical": 6917316,
+  "bops": 6917316.0,
+  "bops_sparse_theoretical": 6917316.0,
+  "weight_bytes_dense": 56504,
+  "weight_bytes_sparse_theoretical": 56504,
+  "layers": [
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 6000000,
+      "params": 1040,
+      "nonzero": 1040,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 6000000.0
+    },
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 904320,
+      "params": 50,
+      "nonzero": 50,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 904320.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 12920,
+      "params": 12958,
+      "nonzero": 12958,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 12920.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 76,
+      "params": 78,
+      "nonzero": 78,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 76.0
+    }
+  ],
+  "method": "structured prune 70% + fine-tune (FP32, before PTQ)",
+  "prune_ratio": 0.7,
+  "arch": {
+    "conv_channels": 5,
+    "lstm_hidden": 10,
+    "fc1_units": 38,
+    "fc1_inputs": 340
+  }
+}

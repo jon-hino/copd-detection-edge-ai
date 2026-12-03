@@ -1,0 +1,92 @@
+{
+  "seed": 42,
+  "final_sparsity_target": 0.6,
+  "ramp_epochs": 6,
+  "hold_epochs": 6,
+  "pruning_events": 24,
+  "steps_between_events": 76,
+  "schedule": "AGP cubic, s_i=0",
+  "layer_sparsity": {
+    "conv.weight": 0.0625,
+    "fc1.weight": 0.6310819983482361,
+    "fc2.weight": 0.14453125,
+    "lstm.weight_ih_l0": 0.09375,
+    "lstm.weight_hh_l0": 0.109619140625,
+    "lstm.weight_ih_l0_reverse": 0.109375,
+    "lstm.weight_hh_l0_reverse": 0.111572265625,
+    "global": 0.5999851463757157
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6814625922991867,
+      "val_loss": 0.6857656505372789,
+      "val_acc": 0.4965277777777778,
+      "val_macro_f1": 0.4954190794660577
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6796860574748076,
+      "val_loss": 0.6515048576725854,
+      "val_acc": 0.6414930555555556,
+      "val_macro_f1": 0.589204814783156
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6803838483430674,
+      "val_loss": 0.6485195855299631,
+      "val_acc": 0.6701388888888888,
+      "val_macro_f1": 0.6015364730298011
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6809752244580138,
+      "val_loss": 0.6678868532180786,
+      "val_acc": 0.5729166666666666,
+      "val_macro_f1": 0.5617360320680953
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.678122071373028,
+      "val_loss": 0.6561233599980673,
+      "val_acc": 0.6189236111111112,
+      "val_macro_f1": 0.5855283053660336
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6782259914241136,
+      "val_loss": 0.6768384244706895,
+      "val_acc": 0.5338541666666666,
+      "val_macro_f1": 0.5336345317189342
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6775642388768491,
+      "val_loss": 0.6490676171249814,
+      "val_acc": 0.6449652777777778,
+      "val_macro_f1": 0.5954580383705605,
+      "selected": true
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6773783409512468,
+      "val_loss": 0.6727027661270566,
+      "val_acc": 0.5486111111111112,
+      "val_macro_f1": 0.5453206831119544
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6766057256448957,
+      "val_loss": 0.6626927488380008,
+      "val_acc": 0.5842013888888888,
+      "val_macro_f1": 0.5721937737187514
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6768211490890131,
+      "val_loss": 0.6649216347270541,
+      "val_acc": 0.5729166666666666,
+      "val_macro_f1": 0.5643005396430054
+    }
+  ]
+}

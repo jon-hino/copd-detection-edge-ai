@@ -1,0 +1,14 @@
+ResNet18 compression run started Wed 12/02/2026  1:35:43.83 
+ptq PASSED logs\resnet_comp_ptq.log 
+prune0 PASSED logs\resnet_comp_prune0.log 
+prune30 PASSED logs\resnet_comp_prune30.log 
+prune50 PASSED logs\resnet_comp_prune50.log 
+prune70 PASSED logs\resnet_comp_prune70.log 
+hybrid PASSED logs\resnet_comp_hybrid.log 
+geta_int8 PASSED logs\resnet_comp_geta_int8.log 
+geta_mixed PASSED logs\resnet_comp_geta_mixed.log 
+geta_finalize FAILED logs\resnet_comp_geta_finalize.log 
+deploy_prep PASSED logs\resnet_comp_deploy_prep.log 
+Finished Wed 12/02/2026  1:52:57.76, 1 stage(s) failed 
+geta_finalize PASSED on re-run after fixing its equivalence check (float32 round-off, not a slicing error) logs\resnet_comp_geta_finalize_rerun.log
+deploy_prep PASSED on re-run (now includes the GETA models) logs\resnet_comp_deploy_prep_rerun.log

@@ -1,0 +1,32 @@
+[
+  {
+    "model": "prune70_int8",
+    "float_file_kb": 66.9296875,
+    "float_arena_kb_est": 802.5,
+    "float_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_file_kb": 30.265625,
+    "int8_arena_kb_est": 200.625,
+    "int8_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_input_quant": "{\"serving_default_wave:0\": [0.007843017578125, 0], \"serving_default_mel:0\": [0.003921568859368563, -128]}"
+  },
+  {
+    "model": "prune50_int8",
+    "float_file_kb": 158.31640625,
+    "float_arena_kb_est": 1096.5,
+    "float_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_file_kb": 54.109375,
+    "int8_arena_kb_est": 274.125,
+    "int8_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_input_quant": "{\"serving_default_wave:0\": [0.007843017578125, 0], \"serving_default_mel:0\": [0.003921568859368563, -128]}"
+  },
+  {
+    "model": "int8_ptq",
+    "float_file_kb": 592.4453125,
+    "float_arena_kb_est": 1880.5,
+    "float_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_file_kb": 164.953125,
+    "int8_arena_kb_est": 470.125,
+    "int8_ops": "AVERAGE_POOL_2Dx10 CONCATENATIONx2 CONV_2Dx1 FULLY_CONNECTEDx2 MAX_POOL_2Dx1 RESHAPEx4 REVERSE_V2x1 STRIDED_SLICEx10 UNIDIRECTIONAL_SEQUENCE_LSTMx2",
+    "int8_input_quant": "{\"serving_default_wave:0\": [0.007843017578125, 0], \"serving_default_mel:0\": [0.003921568859368563, -128]}"
+  }
+]

@@ -1,0 +1,348 @@
+{
+  "name": "prune30_int8",
+  "format": "onnx",
+  "artifact": "results/compression_resnet/_smoke/prune30_int8/resnet_pruned_int8.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.43742824339839265,
+  "macro_f1": 0.31598905043977743,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.2301763156748874,
+    0.40105775188035137
+  ],
+  "auroc": 0.47824219333632145,
+  "sensitivity": 0.014492753623188406,
+  "specificity": 0.9639175257731959,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.9639175257731959,
+      "specificity": 0.014492753623188406
+    },
+    "1": {
+      "sensitivity": 0.014492753623188406,
+      "specificity": 0.9639175257731959
+    }
+  },
+  "confusion_matrix": [
+    [
+      374,
+      14
+    ],
+    [
+      476,
+      7
+    ]
+  ],
+  "predicted_positive_rate": 0.024110218140068886,
+  "file_size_bytes": 5554135,
+  "host_cpu_latency_ms_onnxruntime_1thread": 7.0398999960161746,
+  "params_total": 5454612,
+  "params_nonzero": 5346276,
+  "flops": 345059292,
+  "flops_sparse_theoretical": 336999011,
+  "bops": 21566205.75,
+  "bops_sparse_theoretical": 21062438.202303983,
+  "weight_bytes_dense": 5454612,
+  "weight_bytes_sparse_theoretical": 5346276,
+  "layers": [
+    {
+      "name": "Conv_0",
+      "onnx_node": "/conv1/Conv",
+      "type": "Conv",
+      "flops": 10900736,
+      "params": 2200,
+      "nonzero": 2156,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.98,
+      "bops": 681296.0
+    },
+    {
+      "name": "Conv_1",
+      "onnx_node": "/layer1/layer1.0/conv1/Conv",
+      "type": "Conv",
+      "flops": 22302720,
+      "params": 17468,
+      "nonzero": 16524,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9459583237920769,
+      "bops": 1393920.0
+    },
+    {
+      "name": "Conv_2",
+      "onnx_node": "/layer1/layer1.0/conv2/Conv",
+      "type": "Conv",
+      "flops": 22302720,
+      "params": 17468,
+      "nonzero": 17063,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9768147469658804,
+      "bops": 1393920.0
+    },
+    {
+      "name": "Conv_3",
+      "onnx_node": "/layer1/layer1.1/conv1/Conv",
+      "type": "Conv",
+      "flops": 22302720,
+      "params": 17468,
+      "nonzero": 17020,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9743531028165789,
+      "bops": 1393920.0
+    },
+    {
+      "name": "Conv_4",
+      "onnx_node": "/layer1/layer1.1/conv2/Conv",
+      "type": "Conv",
+      "flops": 22302720,
+      "params": 17468,
+      "nonzero": 17136,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9809938172658575,
+      "bops": 1393920.0
+    },
+    {
+      "name": "Conv_5",
+      "onnx_node": "/layer2/layer2.0/conv1/Conv",
+      "type": "Conv",
+      "flops": 11278080,
+      "params": 35333,
+      "nonzero": 34552,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9778960178869612,
+      "bops": 704880.0
+    },
+    {
+      "name": "Conv_6",
+      "onnx_node": "/layer2/layer2.0/downsample/downsample.0/Conv",
+      "type": "Conv",
+      "flops": 1253120,
+      "params": 4005,
+      "nonzero": 3935,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.982521847690387,
+      "bops": 78320.0
+    },
+    {
+      "name": "Conv_7",
+      "onnx_node": "/layer2/layer2.0/conv2/Conv",
+      "type": "Conv",
+      "flops": 22812480,
+      "params": 71378,
+      "nonzero": 69688,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.976323236851691,
+      "bops": 1425780.0
+    },
+    {
+      "name": "Conv_8",
+      "onnx_node": "/layer2/layer2.1/conv1/Conv",
+      "type": "Conv",
+      "flops": 22812480,
+      "params": 71378,
+      "nonzero": 69586,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9748942251113789,
+      "bops": 1425780.0
+    },
+    {
+      "name": "Conv_9",
+      "onnx_node": "/layer2/layer2.1/conv2/Conv",
+      "type": "Conv",
+      "flops": 22812480,
+      "params": 71378,
+      "nonzero": 70126,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9824595813836196,
+      "bops": 1425780.0
+    },
+    {
+      "name": "Conv_10",
+      "onnx_node": "/layer3/layer3.0/conv1/Conv",
+      "type": "Conv",
+      "flops": 11470320,
+      "params": 143558,
+      "nonzero": 140189,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9765321333537664,
+      "bops": 716895.0
+    },
+    {
+      "name": "Conv_11",
+      "onnx_node": "/layer3/layer3.0/downsample/downsample.0/Conv",
+      "type": "Conv",
+      "flops": 1274480,
+      "params": 16110,
+      "nonzero": 15871,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9851644941030416,
+      "bops": 79655.0
+    },
+    {
+      "name": "Conv_12",
+      "onnx_node": "/layer3/layer3.0/conv2/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 288548,
+      "nonzero": 281450,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.975400973148315,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Conv_13",
+      "onnx_node": "/layer3/layer3.1/conv1/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 288548,
+      "nonzero": 282230,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9781041629122365,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Conv_14",
+      "onnx_node": "/layer3/layer3.1/conv2/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 288548,
+      "nonzero": 283398,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9821520163023136,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Conv_15",
+      "onnx_node": "/layer4/layer4.0/conv1/Conv",
+      "type": "Conv",
+      "flops": 11534760,
+      "params": 577096,
+      "nonzero": 566539,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9817066831168471,
+      "bops": 720922.5
+    },
+    {
+      "name": "Conv_16",
+      "onnx_node": "/layer4/layer4.0/downsample/downsample.0/Conv",
+      "type": "Conv",
+      "flops": 1281640,
+      "params": 64440,
+      "nonzero": 63357,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.983193668528864,
+      "bops": 80102.5
+    },
+    {
+      "name": "Conv_17",
+      "onnx_node": "/layer4/layer4.0/conv2/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 1153834,
+      "nonzero": 1129861,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9792231811508415,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Conv_18",
+      "onnx_node": "/layer4/layer4.1/conv1/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 1153834,
+      "nonzero": 1134267,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9830417547064829,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Conv_19",
+      "onnx_node": "/layer4/layer4.1/conv2/Conv",
+      "type": "Conv",
+      "flops": 23069520,
+      "params": 1153834,
+      "nonzero": 1130612,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9798740546733758,
+      "bops": 1441845.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc/Gemm",
+      "type": "Gemm",
+      "flops": 716,
+      "params": 718,
+      "nonzero": 716,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9972144846796658,
+      "bops": 44.75
+    }
+  ],
+  "method": "structured channel prune 30% per layer (torch-pruning, group-L2 magnitude, residual-coupled channels pruned together) -> fine-tune -> INT8 PTQ (QDQ, per-channel)",
+  "ops_left_float32": [],
+  "prune_ratio": 0.3,
+  "arch": {
+    "stem": 44,
+    "layer1": [
+      [
+        44,
+        44
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "layer2": [
+      [
+        89,
+        89
+      ],
+      [
+        89,
+        89
+      ]
+    ],
+    "layer3": [
+      [
+        179,
+        179
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "layer4": [
+      [
+        358,
+        358
+      ],
+      [
+        358,
+        358
+      ]
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# GETA (https://github.com/microsoft/GETA) imports torch.onnx internals that were
+# removed from recent PyTorch, so it gets its own environment.
+#
+#   conda env create -f environment-geta.yml
+#   git clone https://github.com/microsoft/geta.git third_party/geta
+#   conda run -n copd-geta python src/compression/run_geta.py --config int8
+#   conda run -n copd-geta python src/compression/run_geta.py --config mixed
+#
+# Benchmark results were produced with GETA commit 0518a57.
+name: copd-geta
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.3.1
+      - torchvision==0.18.1
+      - numpy<2
+      - pandas
+      - scikit-learn
+      - soundfile
+      - transformers<4.50
+      - onnx
+      - onnxsim
+      - onnxruntime
+      - packaging
+      - graphviz
+      - pyyaml
+      - thop
+      - torch-pruning

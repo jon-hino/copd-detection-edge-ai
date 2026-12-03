@@ -1,0 +1,99 @@
+{
+  "name": "fp32_baseline",
+  "format": "onnx",
+  "artifact": "results/compression/fp32_baseline/lean_fp32.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.5786452353616532,
+  "macro_f1": 0.5388043658608724,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.3911807869877245,
+    0.6526496956688271
+  ],
+  "auroc": 0.6071642014044524,
+  "sensitivity": 0.7867494824016563,
+  "specificity": 0.31958762886597936,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.31958762886597936,
+      "specificity": 0.7867494824016563
+    },
+    "1": {
+      "sensitivity": 0.7867494824016563,
+      "specificity": 0.31958762886597936
+    }
+  },
+  "confusion_matrix": [
+    [
+      124,
+      264
+    ],
+    [
+      103,
+      380
+    ]
+  ],
+  "predicted_positive_rate": 0.7393800229621125,
+  "file_size_bytes": 604634,
+  "host_cpu_latency_ms_onnxruntime_1thread": 5.314799956977367,
+  "params_total": 148770,
+  "params_nonzero": 148770,
+  "flops": 50393344,
+  "flops_sparse_theoretical": 50393344,
+  "bops": 50393344.0,
+  "bops_sparse_theoretical": 50393344.0,
+  "weight_bytes_dense": 595080,
+  "weight_bytes_sparse_theoretical": 595080,
+  "layers": [
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8960,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 160,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 2893824.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 139392,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 139264.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 258,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 256.0
+    }
+  ],
+  "method": "FP32 lean_icbhi baseline (results/lean_icbhi/best_model.pt), ONNX"
+}

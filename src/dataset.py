@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -116,7 +116,7 @@ class RespiratoryDataset(Dataset):
             return wave, mel, label
 
         # AST expects time x frequency
-        if self.model_name == "ast":
+        if self.model_name in ("ast", "ast_pretrained", "ssast_tiny", "ssast_small", "ssast_base"):
             return mel.transpose(0, 1), label
 
         # ResNet and MobileNet expect channel x frequency x time

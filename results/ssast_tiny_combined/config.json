@@ -1,0 +1,10 @@
+{
+    "model": "ssast_tiny",
+    "dataset": "combined",
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 3e-05,
+    "seed": 42,
+    "patience": 5,
+    "run_name": "ssast_tiny_combined"
+}

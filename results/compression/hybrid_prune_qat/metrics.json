@@ -1,0 +1,117 @@
+{
+  "name": "hybrid_prune_qat",
+  "format": "onnx",
+  "artifact": "results/compression/hybrid_prune_qat/lean_hybrid_int8.onnx",
+  "split": "test",
+  "n": 871,
+  "n_patients": 19,
+  "accuracy": 0.5855338691159586,
+  "macro_f1": 0.5652809288577169,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.4328800226226389,
+    0.6671490226181914
+  ],
+  "auroc": 0.6119746643614864,
+  "sensitivity": 0.722567287784679,
+  "specificity": 0.41494845360824745,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.41494845360824745,
+      "specificity": 0.722567287784679
+    },
+    "1": {
+      "sensitivity": 0.722567287784679,
+      "specificity": 0.41494845360824745
+    }
+  },
+  "confusion_matrix": [
+    [
+      161,
+      227
+    ],
+    [
+      134,
+      349
+    ]
+  ],
+  "predicted_positive_rate": 0.661308840413318,
+  "file_size_bytes": 203561,
+  "host_cpu_latency_ms_onnxruntime_1thread": 7.231099996715784,
+  "params_total": 148770,
+  "params_nonzero": 59905,
+  "flops": 50393344,
+  "flops_sparse_theoretical": 45216438,
+  "bops": 47549584.0,
+  "bops_sparse_theoretical": 42607634.49766038,
+  "weight_bytes_dense": 175650,
+  "weight_bytes_sparse_theoretical": 83989,
+  "layers": [
+    {
+      "name": "Conv_0",
+      "onnx_node": "/cnn/cnn.0/Conv",
+      "type": "Conv",
+      "flops": 2893824,
+      "params": 160,
+      "nonzero": 151,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.94375,
+      "bops": 180864.0
+    },
+    {
+      "name": "LSTM_0",
+      "onnx_node": "/lstm/LSTM",
+      "type": "LSTM",
+      "flops": 47360000,
+      "params": 8960,
+      "nonzero": 8028,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 0.8959821428571428,
+      "bops": 47360000.0
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc1/Gemm",
+      "type": "Gemm",
+      "flops": 139264,
+      "params": 139392,
+      "nonzero": 51505,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.3694975321395776,
+      "bops": 8704.0
+    },
+    {
+      "name": "Gemm_1",
+      "onnx_node": "/fc2/Gemm",
+      "type": "Gemm",
+      "flops": 256,
+      "params": 258,
+      "nonzero": 221,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8565891472868217,
+      "bops": 16.0
+    }
+  ],
+  "method": "Hybrid Compression: AGP global unstructured magnitude pruning to 60% + QAT fake-quant in one fine-tuning run -> INT8 QDQ",
+  "target_sparsity": 0.6,
+  "layer_sparsity": {
+    "conv.weight": 0.0625,
+    "fc1.weight": 0.6310819983482361,
+    "fc2.weight": 0.14453125,
+    "lstm.weight_ih_l0": 0.09375,
+    "lstm.weight_hh_l0": 0.109619140625,
+    "lstm.weight_ih_l0_reverse": 0.109375,
+    "lstm.weight_hh_l0_reverse": 0.111572265625,
+    "global": 0.5999851463757157
+  },
+  "ops_left_float32": [
+    "AveragePool",
+    "LSTM",
+    "Transpose",
+    "Unsqueeze"
+  ],
+  "note": "Unstructured sparsity: tensor shapes are unchanged, so the dense FLOPs/BOPs/flash an MCU kernel executes equal the INT8 PTQ model. Only the *_sparse_theoretical fields shrink."
+}

@@ -1,0 +1,10 @@
+{
+    "model": "ssast_base",
+    "dataset": "combined",
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 3e-05,
+    "seed": 42,
+    "patience": 5,
+    "run_name": "ssast_base_combined"
+}

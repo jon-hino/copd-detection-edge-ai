@@ -1,0 +1,35 @@
+{
+  "preset": "w6a6",
+  "method": "RepQ-ViT PTQ (W6A6, LayerNorm->Linear scale reparam + LogSqrt2->Log2 Softmax)",
+  "w_bits": 6,
+  "a_bits": 6,
+  "n_calib": 64,
+  "reparam_fp32_max_abs_err": 1.3113021850585938e-06,
+  "theoretical_size_mb": 4.200488,
+  "quantized_params": 5357952,
+  "unquantized_params": 45506,
+  "delta_macro_f1_vs_fp32": -0.004656191728418579,
+  "loss": 0.5840819035601715,
+  "accuracy": 0.6774685474647351,
+  "precision": 0.6982142857142857,
+  "recall": 0.6062015503875969,
+  "specificity": 0.746436609152288,
+  "f1": 0.6489626556016598,
+  "macro_f1": 0.6753275901421557,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.6047433963850246,
+    0.7479503537030762
+  ],
+  "auroc": 0.769933180969661,
+  "confusion_matrix": [
+    [
+      995,
+      338
+    ],
+    [
+      508,
+      782
+    ]
+  ],
+  "latency_ms_per_clip": 1.3292035455607785
+}

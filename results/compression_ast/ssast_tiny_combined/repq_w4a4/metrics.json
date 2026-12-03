@@ -1,0 +1,35 @@
+{
+  "preset": "w4a4",
+  "method": "RepQ-ViT PTQ (W4A4, LayerNorm->Linear scale reparam + LogSqrt2->Log2 Softmax)",
+  "w_bits": 4,
+  "a_bits": 4,
+  "n_calib": 64,
+  "reparam_fp32_max_abs_err": 7.748603820800781e-07,
+  "theoretical_size_mb": 2.861,
+  "quantized_params": 5357952,
+  "unquantized_params": 45506,
+  "delta_macro_f1_vs_fp32": -0.30468167829473297,
+  "loss": 0.7186458816839183,
+  "accuracy": 0.47655356462066334,
+  "precision": 0.482628714943491,
+  "recall": 0.8937984496124031,
+  "specificity": 0.072768192048012,
+  "f1": 0.6268007610763795,
+  "macro_f1": 0.3753021035758413,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.3082019769669105,
+    0.4353505318502373
+  ],
+  "auroc": 0.45356513546991395,
+  "confusion_matrix": [
+    [
+      97,
+      1236
+    ],
+    [
+      137,
+      1153
+    ]
+  ],
+  "latency_ms_per_clip": 1.3399126953589173
+}

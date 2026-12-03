@@ -1,0 +1,12 @@
+ResNet18 compression run started Tue 12/01/2026 17:29:09.31 
+ptq PASSED logs\resnet_comp_smoke_ptq.log 
+prune0 PASSED logs\resnet_comp_smoke_prune0.log 
+prune30 PASSED logs\resnet_comp_smoke_prune30.log 
+prune50 PASSED logs\resnet_comp_smoke_prune50.log 
+prune70 PASSED logs\resnet_comp_smoke_prune70.log 
+hybrid PASSED logs\resnet_comp_smoke_hybrid.log 
+geta_int8 PASSED logs\resnet_comp_smoke_geta_int8.log 
+geta_mixed PASSED logs\resnet_comp_smoke_geta_mixed.log 
+geta_finalize PASSED logs\resnet_comp_smoke_geta_finalize.log 
+deploy_prep PASSED logs\resnet_comp_smoke_deploy_prep.log 
+Finished Tue 12/01/2026 17:33:47.94, 0 stage(s) failed 

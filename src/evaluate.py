@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import json
 from pathlib import Path
 
@@ -16,6 +16,8 @@ from models.resnet import get_resnet18_pretrained
 from models.efficientat import get_efficientat
 from models.ast import get_ast
 from models.lean import LEAN
+from models.ast_pretrained import get_ast_pretrained
+from models.ssast import get_ssast_tiny, get_ssast_small, get_ssast_base
 
 
 def main():
@@ -65,6 +67,18 @@ def main():
 
     elif model_name == "lean":
         model = LEAN()
+
+    elif model_name == "ast_pretrained":
+        model = get_ast_pretrained()
+        
+    elif model_name == "ssast_tiny":
+        model = get_ssast_tiny()    
+
+    elif model_name == "ssast_small":
+        model = get_ssast_small()
+
+    elif model_name == "ssast_base":
+        model = get_ssast_base()
 
     else:
         raise ValueError(f"Unknown model: {model_name}")

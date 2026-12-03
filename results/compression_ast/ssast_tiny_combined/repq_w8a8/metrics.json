@@ -1,0 +1,35 @@
+{
+  "preset": "w8a8",
+  "method": "RepQ-ViT PTQ (W8A8, LayerNorm->Linear scale reparam + LogSqrt2->Log2 Softmax)",
+  "w_bits": 8,
+  "a_bits": 8,
+  "n_calib": 64,
+  "reparam_fp32_max_abs_err": 8.344650268554688e-07,
+  "theoretical_size_mb": 5.539976,
+  "quantized_params": 5357952,
+  "unquantized_params": 45506,
+  "delta_macro_f1_vs_fp32": -0.028239948109525015,
+  "loss": 0.5934604144350881,
+  "accuracy": 0.6591688905833015,
+  "precision": 0.708421052631579,
+  "recall": 0.5217054263565891,
+  "specificity": 0.792198049512378,
+  "f1": 0.6008928571428571,
+  "macro_f1": 0.6517438337610493,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.5890603481248688,
+    0.7206442218867463
+  ],
+  "auroc": 0.7719345534057933,
+  "confusion_matrix": [
+    [
+      1056,
+      277
+    ],
+    [
+      617,
+      673
+    ]
+  ],
+  "latency_ms_per_clip": 1.3310723980477566
+}

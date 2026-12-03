@@ -22,3 +22,14 @@ dependencies:
       - kagglehub
       - streamlit
       - transformers
+      # --- compression benchmark (src/compression) ---
+      - onnx
+      - onnxruntime
+      - onnxscript
+      - onnxsim
+      - torch-pruning
+      - thop
+# Two compression steps need their own environments because their dependencies
+# conflict with the versions above:
+#   environment-geta.yml    GETA (needs torch <= 2.4)        -> src/compression/run_geta.py
+#   environment-tflite.yml  TensorFlow + onnx2tf (Pico 2)    -> src/compression/pico_convert.py
