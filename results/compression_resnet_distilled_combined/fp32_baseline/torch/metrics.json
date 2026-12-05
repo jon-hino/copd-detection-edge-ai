@@ -1,0 +1,282 @@
+{
+  "name": "fp32_baseline_torch",
+  "format": "pytorch",
+  "artifact": null,
+  "split": "test",
+  "n": 2623,
+  "n_patients": 76,
+  "accuracy": 0.7460922607701106,
+  "macro_f1": 0.7460904524365997,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.6917513409812163,
+    0.7978948677226291
+  ],
+  "auroc": 0.8123187773687609,
+  "sensitivity": 0.7612403100775194,
+  "specificity": 0.7314328582145536,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.7314328582145536,
+      "specificity": 0.7612403100775194
+    },
+    "1": {
+      "sensitivity": 0.7612403100775194,
+      "specificity": 0.7314328582145536
+    }
+  },
+  "confusion_matrix": [
+    [
+      975,
+      358
+    ],
+    [
+      308,
+      982
+    ]
+  ],
+  "predicted_positive_rate": 0.5108654212733511,
+  "file_size_bytes": 44764683,
+  "host_cpu_latency_ms_onnxruntime_1thread": null,
+  "params_total": 11166466,
+  "params_nonzero": 11166466,
+  "flops": 707916800,
+  "flops_sparse_theoretical": 707916800,
+  "bops": 707916800.0,
+  "bops_sparse_theoretical": 707916800.0,
+  "weight_bytes_dense": 44665864,
+  "weight_bytes_sparse_theoretical": 44665864,
+  "layers": [
+    {
+      "name": "conv1",
+      "type": "Conv2d",
+      "flops": 15855616,
+      "params": 3200,
+      "nonzero": 3200,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 15855616.0
+    },
+    {
+      "name": "layer1.0.conv1",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 36928,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer1.0.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 36928,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer1.1.conv1",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 36928,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer1.1.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 36928,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer2.0.conv1",
+      "type": "Conv2d",
+      "flops": 23592960,
+      "params": 73856,
+      "nonzero": 73856,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 23592960.0
+    },
+    {
+      "name": "layer2.0.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 147584,
+      "nonzero": 147584,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer2.0.downsample.0",
+      "type": "Conv2d",
+      "flops": 2621440,
+      "params": 8320,
+      "nonzero": 8320,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 2621440.0
+    },
+    {
+      "name": "layer2.1.conv1",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 147584,
+      "nonzero": 147584,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer2.1.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 147584,
+      "nonzero": 147584,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer3.0.conv1",
+      "type": "Conv2d",
+      "flops": 23592960,
+      "params": 295168,
+      "nonzero": 295168,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 23592960.0
+    },
+    {
+      "name": "layer3.0.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 590080,
+      "nonzero": 590080,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer3.0.downsample.0",
+      "type": "Conv2d",
+      "flops": 2621440,
+      "params": 33024,
+      "nonzero": 33024,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 2621440.0
+    },
+    {
+      "name": "layer3.1.conv1",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 590080,
+      "nonzero": 590080,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer3.1.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 590080,
+      "nonzero": 590080,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer4.0.conv1",
+      "type": "Conv2d",
+      "flops": 23592960,
+      "params": 1180160,
+      "nonzero": 1180160,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 23592960.0
+    },
+    {
+      "name": "layer4.0.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 2359808,
+      "nonzero": 2359808,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer4.0.downsample.0",
+      "type": "Conv2d",
+      "flops": 2621440,
+      "params": 131584,
+      "nonzero": 131584,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 2621440.0
+    },
+    {
+      "name": "layer4.1.conv1",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 2359808,
+      "nonzero": 2359808,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "layer4.1.conv2",
+      "type": "Conv2d",
+      "flops": 47185920,
+      "params": 2359808,
+      "nonzero": 2359808,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 47185920.0
+    },
+    {
+      "name": "fc",
+      "type": "Linear",
+      "flops": 1024,
+      "params": 1026,
+      "nonzero": 1026,
+      "w_bits": 32,
+      "a_bits": 32,
+      "density": 1.0,
+      "bops": 1024.0
+    }
+  ],
+  "method": "FP32 baseline scored in PyTorch"
+}

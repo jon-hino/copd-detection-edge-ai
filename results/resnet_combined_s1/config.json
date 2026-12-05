@@ -1,0 +1,13 @@
+{
+    "model": "resnet",
+    "dataset": "combined",
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seed": 1,
+    "patience": 5,
+    "run_name": "resnet_combined_s1",
+    "split_from": "ast_pretrained_combined",
+    "holdout_dataset": null,
+    "smoke": false
+}

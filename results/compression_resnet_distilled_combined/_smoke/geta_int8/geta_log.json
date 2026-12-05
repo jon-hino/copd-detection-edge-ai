@@ -1,0 +1,522 @@
+{
+  "config": "int8",
+  "seed": 42,
+  "target_group_sparsity": 0.5,
+  "quant_type": "symmetric+linear",
+  "init_bits": 8,
+  "bit_range": [
+    8,
+    8
+  ],
+  "epochs": {
+    "projection": 1,
+    "pruning": 1,
+    "tune": 1
+  },
+  "steps_per_epoch": 10,
+  "lr": 0.0001,
+  "lr_quant": 0.001,
+  "node_groups_with_params": 13,
+  "node_groups_prunable": 12,
+  "unprunable_groups": [
+    [
+      "fc.weight",
+      "fc.bias",
+      "fc.d_quant_act",
+      "fc.q_m_wt",
+      "fc.d_quant_wt",
+      "fc.q_m_act"
+    ]
+  ],
+  "geta_reported_macs_millions": 707.9168000000001,
+  "zero_conv_filters": {
+    "conv1": [
+      0,
+      64
+    ],
+    "layer1.0.conv1": [
+      0,
+      64
+    ],
+    "layer1.0.conv2": [
+      0,
+      64
+    ],
+    "layer1.1.conv1": [
+      0,
+      64
+    ],
+    "layer1.1.conv2": [
+      0,
+      64
+    ],
+    "layer2.0.conv1": [
+      0,
+      128
+    ],
+    "layer2.0.conv2": [
+      28,
+      128
+    ],
+    "layer2.0.downsample.0": [
+      28,
+      128
+    ],
+    "layer2.1.conv1": [
+      25,
+      128
+    ],
+    "layer2.1.conv2": [
+      28,
+      128
+    ],
+    "layer3.0.conv1": [
+      165,
+      256
+    ],
+    "layer3.0.conv2": [
+      163,
+      256
+    ],
+    "layer3.0.downsample.0": [
+      163,
+      256
+    ],
+    "layer3.1.conv1": [
+      221,
+      256
+    ],
+    "layer3.1.conv2": [
+      163,
+      256
+    ],
+    "layer4.0.conv1": [
+      460,
+      512
+    ],
+    "layer4.0.conv2": [
+      38,
+      512
+    ],
+    "layer4.0.downsample.0": [
+      38,
+      512
+    ],
+    "layer4.1.conv1": [
+      340,
+      512
+    ],
+    "layer4.1.conv2": [
+      38,
+      512
+    ]
+  },
+  "zero_conv_filter_fraction": 0.3954166666666667,
+  "bits": {
+    "conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000035195498,
+      "activation_bits_raw": 8.000000048354682,
+      "d_quant_wt": 0.006114084739238024,
+      "q_m_wt": 0.7764887809753418,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.006078328937292099,
+      "q_m_act": 0.7719478011131287,
+      "t_quant_act": 1.0
+    },
+    "layer1.0.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.99999995734801,
+      "activation_bits_raw": 7.999999993331869,
+      "d_quant_wt": 0.006275749299675226,
+      "q_m_wt": 0.7970201373100281,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.006296809762716293,
+      "q_m_act": 0.799694836139679,
+      "t_quant_act": 1.0
+    },
+    "layer1.0.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000066986628,
+      "activation_bits_raw": 7.999999984473547,
+      "d_quant_wt": 0.003917568363249302,
+      "q_m_wt": 0.4975312054157257,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0038874095771461725,
+      "q_m_act": 0.4937010109424591,
+      "t_quant_act": 1.0
+    },
+    "layer1.1.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999962235137,
+      "activation_bits_raw": 7.999999941460604,
+      "d_quant_wt": 0.00514219468459487,
+      "q_m_wt": 0.6530587077140808,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.005110475700348616,
+      "q_m_act": 0.6490303874015808,
+      "t_quant_act": 1.0
+    },
+    "layer1.1.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999990455756,
+      "activation_bits_raw": 8.000000000865798,
+      "d_quant_wt": 0.0030245159287005663,
+      "q_m_wt": 0.38411352038383484,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0030310156289488077,
+      "q_m_act": 0.3849389851093292,
+      "t_quant_act": 1.0
+    },
+    "layer2.0.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999958984025,
+      "activation_bits_raw": 8.000000002969049,
+      "d_quant_wt": 0.0026872060261666775,
+      "q_m_wt": 0.341275155544281,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.002651602728292346,
+      "q_m_act": 0.3367535471916199,
+      "t_quant_act": 1.0
+    },
+    "layer2.0.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999992960342,
+      "activation_bits_raw": 7.999999971108914,
+      "d_quant_wt": 0.0033550241496413946,
+      "q_m_wt": 0.4260880649089813,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.003360799280926585,
+      "q_m_act": 0.4268215000629425,
+      "t_quant_act": 1.0
+    },
+    "layer2.0.downsample.0": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000049308472,
+      "activation_bits_raw": 8.00000000256486,
+      "d_quant_wt": 0.006173637695610523,
+      "q_m_wt": 0.7840520143508911,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.006138922180980444,
+      "q_m_act": 0.7796431183815002,
+      "t_quant_act": 1.0
+    },
+    "layer2.1.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000037869132,
+      "activation_bits_raw": 7.999999978688691,
+      "d_quant_wt": 0.003464889246970415,
+      "q_m_wt": 0.4400409460067749,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.003447883762419224,
+      "q_m_act": 0.4378812313079834,
+      "t_quant_act": 1.0
+    },
+    "layer2.1.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000058639422,
+      "activation_bits_raw": 8.000000030118713,
+      "d_quant_wt": 0.002774640452116728,
+      "q_m_wt": 0.35237935185432434,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.002788163721561432,
+      "q_m_act": 0.35409680008888245,
+      "t_quant_act": 1.0
+    },
+    "layer3.0.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999961456965,
+      "activation_bits_raw": 8.00000002475635,
+      "d_quant_wt": 0.0030638768803328276,
+      "q_m_wt": 0.38911235332489014,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0030740865040570498,
+      "q_m_act": 0.390408992767334,
+      "t_quant_act": 1.0
+    },
+    "layer3.0.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000052977626,
+      "activation_bits_raw": 8.000000009915997,
+      "d_quant_wt": 0.0026748902164399624,
+      "q_m_wt": 0.33971107006073,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.002646478358656168,
+      "q_m_act": 0.33610275387763977,
+      "t_quant_act": 1.0
+    },
+    "layer3.0.downsample.0": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.00000007013049,
+      "activation_bits_raw": 7.999999998743631,
+      "d_quant_wt": 0.002058071782812476,
+      "q_m_wt": 0.2613751292228699,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0020887551363557577,
+      "q_m_act": 0.2652719020843506,
+      "t_quant_act": 1.0
+    },
+    "layer3.1.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999940049905,
+      "activation_bits_raw": 8.000000034911116,
+      "d_quant_wt": 0.002363788429647684,
+      "q_m_wt": 0.3002011179924011,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0023302508052438498,
+      "q_m_act": 0.29594185948371887,
+      "t_quant_act": 1.0
+    },
+    "layer3.1.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.9999999581145635,
+      "activation_bits_raw": 7.999999986762748,
+      "d_quant_wt": 0.00256877182982862,
+      "q_m_wt": 0.32623401284217834,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.00257721240632236,
+      "q_m_act": 0.32730597257614136,
+      "t_quant_act": 1.0
+    },
+    "layer4.0.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999986283832,
+      "activation_bits_raw": 7.999999981770535,
+      "d_quant_wt": 0.003061201423406601,
+      "q_m_wt": 0.388772577047348,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0030230830889195204,
+      "q_m_act": 0.38393154740333557,
+      "t_quant_act": 1.0
+    },
+    "layer4.0.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 8.000000036470372,
+      "activation_bits_raw": 8.000000059418035,
+      "d_quant_wt": 0.0027343123219907284,
+      "q_m_wt": 0.34725767374038696,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.0027382816188037395,
+      "q_m_act": 0.34776178002357483,
+      "t_quant_act": 1.0
+    },
+    "layer4.0.downsample.0": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999983947474,
+      "activation_bits_raw": 7.999999996434292,
+      "d_quant_wt": 0.005885235033929348,
+      "q_m_wt": 0.747424840927124,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.005887744948267937,
+      "q_m_act": 0.7477436065673828,
+      "t_quant_act": 1.0
+    },
+    "layer4.1.conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999947091097,
+      "activation_bits_raw": 7.999999969811318,
+      "d_quant_wt": 0.002083172556012869,
+      "q_m_wt": 0.2645629048347473,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.002086276188492775,
+      "q_m_act": 0.264957070350647,
+      "t_quant_act": 1.0
+    },
+    "layer4.1.conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999980744792,
+      "activation_bits_raw": 7.999999955863767,
+      "d_quant_wt": 0.00218060240149498,
+      "q_m_wt": 0.27693650126457214,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.002140483818948269,
+      "q_m_act": 0.271841436624527,
+      "t_quant_act": 1.0
+    },
+    "fc": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "weight_bits_raw": 7.999999963790931,
+      "activation_bits_raw": 8.000000029361713,
+      "d_quant_wt": 0.0003895523550454527,
+      "q_m_wt": 0.049473147839307785,
+      "t_quant_wt": 1.0,
+      "d_quant_act": 0.00036867804010398686,
+      "q_m_act": 0.046822112053632736,
+      "t_quant_act": 1.0
+    }
+  },
+  "construct_subnet": {
+    "runs": false,
+    "matches_trained_model": false,
+    "error": "RuntimeError: Given groups=1, weight of size [103, 128, 3, 3], expected input[1, 100, 16, 20] to have 128 channels, but got 100 channels instead",
+    "conv_out_channels": {
+      "conv1.weight": 64,
+      "layer1.0.conv1.weight": 64,
+      "layer1.0.conv2.weight": 64,
+      "layer1.1.conv1.weight": 64,
+      "layer1.1.conv2.weight": 64,
+      "layer2.0.conv1.weight": 128,
+      "layer2.0.conv2.weight": 100,
+      "layer2.0.downsample.0.weight": 100,
+      "layer2.1.conv1.weight": 103,
+      "layer2.1.conv2.weight": 100,
+      "layer3.0.conv1.weight": 91,
+      "layer3.0.conv2.weight": 93,
+      "layer3.0.downsample.0.weight": 93,
+      "layer3.1.conv1.weight": 35,
+      "layer3.1.conv2.weight": 93,
+      "layer4.0.conv1.weight": 52,
+      "layer4.0.conv2.weight": 474,
+      "layer4.0.downsample.0.weight": 474,
+      "layer4.1.conv1.weight": 172,
+      "layer4.1.conv2.weight": 474
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.02200543372708366,
+      "val_loss": 0.689074980160609,
+      "val_acc": 0.594421582075903,
+      "val_macro_f1": 0.37281330656724976
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.021981394094719258,
+      "val_loss": 0.6933786448791357,
+      "val_acc": 0.4558756287151349,
+      "val_macro_f1": 0.452205969023315
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.022106443486011533,
+      "val_loss": 0.6911009908485587,
+      "val_acc": 0.6300868770004573,
+      "val_macro_f1": 0.6180654840607241,
+      "selected": true
+    }
+  ],
+  "train_minutes": 0.2614343881607056,
+  "slice": {
+    "groups_total": 2880,
+    "groups_removed": 1440,
+    "achieved_group_sparsity": 0.5,
+    "removed_per_group": {
+      "layer4.0.downsample.0": [
+        38,
+        512
+      ],
+      "layer3.0.downsample.0": [
+        163,
+        256
+      ],
+      "layer2.0.downsample.0": [
+        28,
+        128
+      ],
+      "conv1": [
+        0,
+        64
+      ],
+      "layer1.0.conv1": [
+        0,
+        64
+      ],
+      "layer1.1.conv1": [
+        0,
+        64
+      ],
+      "layer2.0.conv1": [
+        0,
+        128
+      ],
+      "layer2.1.conv1": [
+        25,
+        128
+      ],
+      "layer3.0.conv1": [
+        165,
+        256
+      ],
+      "layer3.1.conv1": [
+        221,
+        256
+      ],
+      "layer4.0.conv1": [
+        460,
+        512
+      ],
+      "layer4.1.conv1": [
+        340,
+        512
+      ]
+    },
+    "max_abs_logit_without_clips": 37.72816467285156,
+    "max_abs_logit_with_clips": 0.03539576809334201
+  },
+  "slice_vs_sparse_max_abs_err": 1.1796119636642288e-16,
+  "arch_after": {
+    "stem": 64,
+    "layer1": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "layer2": [
+      [
+        128,
+        100
+      ],
+      [
+        103,
+        100
+      ]
+    ],
+    "layer3": [
+      [
+        91,
+        93
+      ],
+      [
+        35,
+        93
+      ]
+    ],
+    "layer4": [
+      [
+        52,
+        474
+      ],
+      [
+        172,
+        474
+      ]
+    ]
+  }
+}

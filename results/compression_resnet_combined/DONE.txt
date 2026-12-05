@@ -1,0 +1,9 @@
+Plain ResNet18 joint-compression run started Thu 12/03/2026  8:14:43.04 
+hybrid PASSED logs\plain_joint_hybrid.log 
+geta_int8 PASSED logs\plain_joint_geta_int8.log 
+geta_mixed PASSED logs\plain_joint_geta_mixed.log 
+geta_finalize PASSED logs\plain_joint_geta_finalize.log 
+deploy_prep PASSED logs\plain_joint_deploy_prep.log 
+summary PASSED logs\plain_joint_summary.log 
+robustness_tables PASSED logs\plain_joint_robustness_tables.log 
+Finished Thu 12/03/2026  8:43:41.64, 0 stage(s) failed 

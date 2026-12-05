@@ -1,0 +1,8 @@
+Plain ResNet18 joint-compression run started Thu 12/03/2026  8:08:33.30 
+hybrid PASSED logs\plain_joint_smoke_hybrid.log 
+geta_int8 PASSED logs\plain_joint_smoke_geta_int8.log 
+geta_mixed PASSED logs\plain_joint_smoke_geta_mixed.log 
+geta_finalize PASSED logs\plain_joint_smoke_geta_finalize.log 
+deploy_prep PASSED logs\plain_joint_smoke_deploy_prep.log 
+summary PASSED logs\plain_joint_smoke_summary.log 
+Finished Thu 12/03/2026  8:12:20.54, 0 stage(s) failed 

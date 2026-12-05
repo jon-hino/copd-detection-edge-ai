@@ -75,6 +75,76 @@ def split_metadata(df, seed=42):
     return train_df, val_df, test_df
 
 
+# Maps --holdout_dataset names to processed dataset folders
+HOLDOUT_DATASETS = {
+    "icbhi": "ICBHIprocessed",
+    "kauh": "KAUHprocessed",
+    "sprsound": "SPRSoundprocessed"
+}
+
+
+# Holds out one whole dataset for testing; splits the rest by patient
+def split_leave_one_dataset_out(df, holdout, seed=42, val_size=0.15):
+    is_test = df["dataset_name"] == HOLDOUT_DATASETS[holdout]
+
+    test_df = df[is_test].reset_index(drop=True)
+    remaining_df = df[~is_test].reset_index(drop=True)
+
+    if len(test_df) == 0 or len(remaining_df) == 0:
+        raise ValueError(
+            f"Holding out {holdout} needs the combined dataset"
+        )
+
+    splitter = GroupShuffleSplit(
+        n_splits=1,
+        test_size=val_size,
+        random_state=seed
+    )
+
+    train_idx, val_idx = next(
+        splitter.split(
+            remaining_df,
+            groups=remaining_df["patient_group"]
+        )
+    )
+
+    train_df = remaining_df.iloc[train_idx].reset_index(drop=True)
+    val_df = remaining_df.iloc[val_idx].reset_index(drop=True)
+
+    # Checks for patient overlap
+    train_patients = set(train_df["patient_group"])
+    val_patients = set(val_df["patient_group"])
+    test_patients = set(test_df["patient_group"])
+
+    assert train_patients.isdisjoint(val_patients)
+    assert train_patients.isdisjoint(test_patients)
+    assert val_patients.isdisjoint(test_patients)
+
+    return train_df, val_df, test_df
+
+
+# Loads the saved patient-level splits of an earlier run
+def load_saved_splits(run_dir):
+    run_dir = Path(run_dir)
+
+    return tuple(
+        pd.read_csv(
+            run_dir / f"{name}_split.csv",
+            dtype={"patient_id": str}
+        )
+        for name in ("train", "val", "test")
+    )
+
+
+# Keeps a few chunks per class and dataset for quick end-to-end tests
+def smoke_subset(df, per_group=24):
+    return (
+        df.groupby(["dataset_name", "label"])
+        .head(per_group)
+        .reset_index(drop=True)
+    )
+
+
 class RespiratoryDataset(Dataset):
 
     def __init__(self, metadata, model_name="resnet"):

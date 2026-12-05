@@ -20,7 +20,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from dataset import RespiratoryDataset
+from dataset import RespiratoryDataset, smoke_subset
 from models.ast import get_ast
 from models.ast_pretrained import get_ast_pretrained
 from models.efficientat import get_efficientat
@@ -142,7 +142,12 @@ def main():
                         help="Softmax temperature for KL distillation.")
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--smoke", action="store_true",
+                        help="Tiny one-epoch run to check the pipeline end to end.")
     args = parser.parse_args()
+
+    if args.smoke:
+        args.epochs = 1
 
     set_seed(args.seed)
 
@@ -160,6 +165,9 @@ def main():
     train_df = pd.read_csv(teacher_dir / "train_split.csv", dtype={"patient_id": str})
     val_df = pd.read_csv(teacher_dir / "val_split.csv", dtype={"patient_id": str})
     test_df = pd.read_csv(teacher_dir / "test_split.csv", dtype={"patient_id": str})
+
+    if args.smoke:
+        train_df, val_df, test_df = (smoke_subset(df) for df in (train_df, val_df, test_df))
 
     run_dir = Path("results") / args.run_name
     run_dir.mkdir(parents=True, exist_ok=False)

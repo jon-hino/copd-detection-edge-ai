@@ -1,0 +1,630 @@
+{
+  "name": "geta_mixed_as_int8",
+  "format": "onnx",
+  "artifact": "results/compression_resnet_combined/geta_mixed/as_int8/resnet_geta_mixed_as_int8.onnx",
+  "split": "test",
+  "n": 2623,
+  "n_patients": 76,
+  "accuracy": 0.6732748760960732,
+  "macro_f1": 0.6690025878602481,
+  "macro_f1_ci95_patient_bootstrap": [
+    0.6168071143966803,
+    0.7170834865318021
+  ],
+  "auroc": 0.7599237018556966,
+  "sensitivity": 0.8,
+  "specificity": 0.5506376594148538,
+  "per_class": {
+    "0": {
+      "sensitivity": 0.5506376594148538,
+      "specificity": 0.8
+    },
+    "1": {
+      "sensitivity": 0.8,
+      "specificity": 0.5506376594148538
+    }
+  },
+  "confusion_matrix": [
+    [
+      734,
+      599
+    ],
+    [
+      258,
+      1032
+    ]
+  ],
+  "predicted_positive_rate": 0.6218070911170416,
+  "file_size_bytes": 1833694,
+  "host_cpu_latency_ms_onnxruntime_1thread": 3.5562999546527863,
+  "params_total": 1716091,
+  "params_nonzero": 1362090,
+  "flops": 402483130,
+  "flops_sparse_theoretical": 323863443,
+  "bops": 25155195.625,
+  "bops_sparse_theoretical": 20241465.17842626,
+  "weight_bytes_dense": 1716091,
+  "weight_bytes_sparse_theoretical": 1362090,
+  "layers": [
+    {
+      "name": "Conv_0",
+      "onnx_node": "/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 15855616,
+      "params": 3200,
+      "nonzero": 2239,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.6996875,
+      "bops": 990976.0
+    },
+    {
+      "name": "Conv_1",
+      "onnx_node": "/layer1/layer1.0/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 26797,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7256553292894281,
+      "bops": 2949120.0
+    },
+    {
+      "name": "Conv_2",
+      "onnx_node": "/layer1/layer1.0/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 27775,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7521392980935875,
+      "bops": 2949120.0
+    },
+    {
+      "name": "Conv_3",
+      "onnx_node": "/layer1/layer1.1/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 33484,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9067374350086655,
+      "bops": 2949120.0
+    },
+    {
+      "name": "Conv_4",
+      "onnx_node": "/layer1/layer1.1/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 47185920,
+      "params": 36928,
+      "nonzero": 33885,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9175964038128249,
+      "bops": 2949120.0
+    },
+    {
+      "name": "Conv_5",
+      "onnx_node": "/layer2/layer2.0/downsample/downsample.0/downsample.0.1/Conv",
+      "type": "Conv",
+      "flops": 2457600,
+      "params": 7800,
+      "nonzero": 4252,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.5451282051282051,
+      "bops": 153600.0
+    },
+    {
+      "name": "Conv_6",
+      "onnx_node": "/layer2/layer2.0/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 23592960,
+      "params": 73856,
+      "nonzero": 66341,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8982479419410745,
+      "bops": 1474560.0
+    },
+    {
+      "name": "Conv_7",
+      "onnx_node": "/layer2/layer2.0/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 44236800,
+      "params": 138360,
+      "nonzero": 111113,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8030716970222608,
+      "bops": 2764800.0
+    },
+    {
+      "name": "Conv_8",
+      "onnx_node": "/layer2/layer2.1/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 41126400,
+      "params": 128639,
+      "nonzero": 91219,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7091084352334829,
+      "bops": 2570400.0
+    },
+    {
+      "name": "Conv_9",
+      "onnx_node": "/layer2/layer2.1/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 41126400,
+      "params": 128640,
+      "nonzero": 101416,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7883706467661692,
+      "bops": 2570400.0
+    },
+    {
+      "name": "Conv_10",
+      "onnx_node": "/layer3/layer3.0/downsample/downsample.0/downsample.0.1/Conv",
+      "type": "Conv",
+      "flops": 1248000,
+      "params": 15730,
+      "nonzero": 13793,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8768595041322315,
+      "bops": 78000.0
+    },
+    {
+      "name": "Conv_11",
+      "onnx_node": "/layer3/layer3.0/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 11750400,
+      "params": 147016,
+      "nonzero": 138237,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9402854111117157,
+      "bops": 734400.0
+    },
+    {
+      "name": "Conv_12",
+      "onnx_node": "/layer3/layer3.0/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 12729600,
+      "params": 159250,
+      "nonzero": 121546,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7632401883830455,
+      "bops": 795600.0
+    },
+    {
+      "name": "Conv_13",
+      "onnx_node": "/layer3/layer3.1/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 2901600,
+      "params": 36301,
+      "nonzero": 34618,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9536376408363406,
+      "bops": 181350.0
+    },
+    {
+      "name": "Conv_14",
+      "onnx_node": "/layer3/layer3.1/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 2901600,
+      "params": 36400,
+      "nonzero": 27094,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.7443406593406593,
+      "bops": 181350.0
+    },
+    {
+      "name": "Conv_15",
+      "onnx_node": "/layer4/layer4.0/downsample/downsample.0/downsample.0.1/Conv",
+      "type": "Conv",
+      "flops": 1318200,
+      "params": 66417,
+      "nonzero": 29729,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.44761130433473356,
+      "bops": 82387.5
+    },
+    {
+      "name": "Conv_16",
+      "onnx_node": "/layer4/layer4.0/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 538200,
+      "params": 26933,
+      "nonzero": 26391,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9798759885642149,
+      "bops": 33637.5
+    },
+    {
+      "name": "Conv_17",
+      "onnx_node": "/layer4/layer4.0/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 2098980,
+      "params": 105456,
+      "nonzero": 92156,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.8738810499165529,
+      "bops": 131186.25
+    },
+    {
+      "name": "Conv_18",
+      "onnx_node": "/layer4/layer4.1/conv1/conv1.1/Conv",
+      "type": "Conv",
+      "flops": 4928040,
+      "params": 246456,
+      "nonzero": 243453,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.987815269256987,
+      "bops": 308002.5
+    },
+    {
+      "name": "Conv_19",
+      "onnx_node": "/layer4/layer4.1/conv2/conv2.1/Conv",
+      "type": "Conv",
+      "flops": 4928040,
+      "params": 246909,
+      "nonzero": 135575,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.5490889355997554,
+      "bops": 308002.5
+    },
+    {
+      "name": "Gemm_0",
+      "onnx_node": "/fc/fc.1/Gemm",
+      "type": "Gemm",
+      "flops": 1014,
+      "params": 1016,
+      "nonzero": 977,
+      "w_bits": 8,
+      "a_bits": 8,
+      "density": 0.9616141732283464,
+      "bops": 63.375
+    }
+  ],
+  "method": "GETA-mixed network forced into a standard INT8 QDQ container (what would actually be flashed): sub-8-bit weights stored as int8, learned input clips kept, activation exponents t dropped",
+  "arch": {
+    "stem": 64,
+    "layer1": [
+      [
+        64,
+        64
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "layer2": [
+      [
+        128,
+        120
+      ],
+      [
+        119,
+        120
+      ]
+    ],
+    "layer3": [
+      [
+        136,
+        130
+      ],
+      [
+        31,
+        130
+      ]
+    ],
+    "layer4": [
+      [
+        23,
+        507
+      ],
+      [
+        54,
+        507
+      ]
+    ]
+  },
+  "achieved_group_sparsity": 0.5,
+  "slice_vs_sparse_max_abs_err": 2.0261570199409107e-15,
+  "geta_construct_subnet": {
+    "runs": false,
+    "matches_trained_model": false,
+    "error": "RuntimeError: Given groups=1, weight of size [119, 128, 3, 3], expected input[1, 120, 16, 20] to have 128 channels, but got 120 channels instead",
+    "conv_out_channels": {
+      "conv1.weight": 64,
+      "layer1.0.conv1.weight": 64,
+      "layer1.0.conv2.weight": 64,
+      "layer1.1.conv1.weight": 64,
+      "layer1.1.conv2.weight": 64,
+      "layer2.0.conv1.weight": 128,
+      "layer2.0.conv2.weight": 120,
+      "layer2.0.downsample.0.weight": 120,
+      "layer2.1.conv1.weight": 119,
+      "layer2.1.conv2.weight": 120,
+      "layer3.0.conv1.weight": 136,
+      "layer3.0.conv2.weight": 130,
+      "layer3.0.downsample.0.weight": 130,
+      "layer3.1.conv1.weight": 31,
+      "layer3.1.conv2.weight": 130,
+      "layer4.0.conv1.weight": 23,
+      "layer4.0.conv2.weight": 507,
+      "layer4.0.downsample.0.weight": 507,
+      "layer4.1.conv1.weight": 54,
+      "layer4.1.conv2.weight": 507
+    }
+  },
+  "geta_simulation_macro_f1": 0.6735572102676286,
+  "geta_learned_bits": {
+    "conv1": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 6.000000012792184,
+      "activation_bits_raw": 10.000000034808245,
+      "d_quant_wt": 0.025470715016126633,
+      "q_m_wt": 0.7711981534957886,
+      "t_quant_wt": 0.9092751145362854,
+      "d_quant_act": 0.0016672724159434438,
+      "q_m_act": 0.8651155829429626,
+      "t_quant_act": 1.1056268215179443
+    },
+    "layer1.0.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 9,
+      "weight_bits_raw": 6.000000061330124,
+      "activation_bits_raw": 8.999999983358212,
+      "d_quant_wt": 0.022851554676890373,
+      "q_m_wt": 0.6862534284591675,
+      "t_quant_wt": 0.9156475067138672,
+      "d_quant_act": 0.003636091947555542,
+      "q_m_act": 0.9313479661941528,
+      "t_quant_act": 1.0627083778381348
+    },
+    "layer1.0.conv2": {
+      "weight_bits": 6,
+      "activation_bits": 7,
+      "weight_bits_raw": 5.99999998738868,
+      "activation_bits_raw": 7.000000030902346,
+      "d_quant_wt": 0.015294319950044155,
+      "q_m_wt": 0.4982537627220154,
+      "t_quant_wt": 1.0712568759918213,
+      "d_quant_act": 0.009174215607345104,
+      "q_m_act": 0.6006110906600952,
+      "t_quant_act": 1.0753538608551025
+    },
+    "layer1.1.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 8,
+      "weight_bits_raw": 5.999999957724329,
+      "activation_bits_raw": 7.999999964083297,
+      "d_quant_wt": 0.022786535322666168,
+      "q_m_wt": 0.6526500582695007,
+      "t_quant_wt": 0.8145927786827087,
+      "d_quant_act": 0.006270173005759716,
+      "q_m_act": 0.8106498718261719,
+      "t_quant_act": 1.085010051727295
+    },
+    "layer1.1.conv2": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 6.000000019020065,
+      "activation_bits_raw": 9.99999997046667,
+      "d_quant_wt": 0.014032667502760887,
+      "q_m_wt": 0.38798415660858154,
+      "t_quant_wt": 0.8791594505310059,
+      "d_quant_act": 0.00090649479534477,
+      "q_m_act": 0.49739164113998413,
+      "t_quant_act": 1.1019192934036255
+    },
+    "layer2.0.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 9,
+      "weight_bits_raw": 5.99999996654909,
+      "activation_bits_raw": 8.999999981026246,
+      "d_quant_wt": 0.011896650306880474,
+      "q_m_wt": 0.3404065668582916,
+      "t_quant_wt": 0.9256660342216492,
+      "d_quant_act": 0.001828643144108355,
+      "q_m_act": 0.4761698246002197,
+      "t_quant_act": 1.0282174348831177
+    },
+    "layer2.0.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "weight_bits_raw": 4.000000015309356,
+      "activation_bits_raw": 8.000000026960278,
+      "d_quant_wt": 0.08655417710542679,
+      "q_m_wt": 0.4495978355407715,
+      "t_quant_wt": 0.6268119215965271,
+      "d_quant_act": 0.004073264077305794,
+      "q_m_act": 0.5530632734298706,
+      "t_quant_act": 1.1128525733947754
+    },
+    "layer2.0.downsample.0": {
+      "weight_bits": 4,
+      "activation_bits": 13,
+      "weight_bits_raw": 4.0000000398418845,
+      "activation_bits_raw": 13.000000014942731,
+      "d_quant_wt": 0.11815256625413895,
+      "q_m_wt": 0.7850576043128967,
+      "t_quant_wt": 0.7845859527587891,
+      "d_quant_act": 0.0002166406047763303,
+      "q_m_act": 0.8909314870834351,
+      "t_quant_act": 1.0368958711624146
+    },
+    "layer2.1.conv1": {
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "weight_bits_raw": 4.000000019978899,
+      "activation_bits_raw": 8.000000017258817,
+      "d_quant_wt": 0.08482825011014938,
+      "q_m_wt": 0.47005948424339294,
+      "t_quant_wt": 0.6904480457305908,
+      "d_quant_act": 0.004860516171902418,
+      "q_m_act": 0.6662718057632446,
+      "t_quant_act": 1.188066840171814
+    },
+    "layer2.1.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 9,
+      "weight_bits_raw": 4.000000022609209,
+      "activation_bits_raw": 9.000000001940748,
+      "d_quant_wt": 0.07189446687698364,
+      "q_m_wt": 0.35991236567497253,
+      "t_quant_wt": 0.6719340085983276,
+      "d_quant_act": 0.0020233807153999805,
+      "q_m_act": 0.5849667191505432,
+      "t_quant_act": 1.2340947389602661
+    },
+    "layer3.0.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 6.000000075760885,
+      "activation_bits_raw": 9.999999915315113,
+      "d_quant_wt": 0.01619401015341282,
+      "q_m_wt": 0.4057239294052124,
+      "t_quant_wt": 0.7639287114143372,
+      "d_quant_act": 0.0012194269802421331,
+      "q_m_act": 0.6738985180854797,
+      "t_quant_act": 1.198464035987854
+    },
+    "layer3.0.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 7,
+      "weight_bits_raw": 3.999999999240602,
+      "activation_bits_raw": 6.9999999211361,
+      "d_quant_wt": 0.06937791407108307,
+      "q_m_wt": 0.34125053882598877,
+      "t_quant_wt": 0.6717987060546875,
+      "d_quant_act": 0.0072184232994914055,
+      "q_m_act": 0.5211939811706543,
+      "t_quant_act": 1.209245204925537
+    },
+    "layer3.0.downsample.0": {
+      "weight_bits": 4,
+      "activation_bits": 7,
+      "weight_bits_raw": 3.9999999384227856,
+      "activation_bits_raw": 6.999999883635294,
+      "d_quant_wt": 0.04119556397199631,
+      "q_m_wt": 0.17344778776168823,
+      "t_quant_wt": 0.7098177671432495,
+      "d_quant_act": 0.005090938415378332,
+      "q_m_act": 0.33657750487327576,
+      "t_quant_act": 1.0442928075790405
+    },
+    "layer3.1.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 5.999999974638582,
+      "activation_bits_raw": 10.000000048688381,
+      "d_quant_wt": 0.013119528070092201,
+      "q_m_wt": 0.3020898401737213,
+      "t_quant_wt": 0.7515815496444702,
+      "d_quant_act": 0.0008755118469707668,
+      "q_m_act": 0.4964093267917633,
+      "t_quant_act": 1.148464560508728
+    },
+    "layer3.1.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 9,
+      "weight_bits_raw": 3.999999900090324,
+      "activation_bits_raw": 8.999999962915762,
+      "d_quant_wt": 0.06718490272760391,
+      "q_m_wt": 0.331562340259552,
+      "t_quant_wt": 0.6833677887916565,
+      "d_quant_act": 0.0020357181783765554,
+      "q_m_act": 0.5885219573974609,
+      "t_quant_act": 1.236733317375183
+    },
+    "layer4.0.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 6.0000000036153125,
+      "activation_bits_raw": 9.999999963239434,
+      "d_quant_wt": 0.018204806372523308,
+      "q_m_wt": 0.39733821153640747,
+      "t_quant_wt": 0.6198294758796692,
+      "d_quant_act": 0.0010110443690791726,
+      "q_m_act": 0.5540862083435059,
+      "t_quant_act": 1.1185005903244019
+    },
+    "layer4.0.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "weight_bits_raw": 3.9999999287771355,
+      "activation_bits_raw": 7.999999984871005,
+      "d_quant_wt": 0.07923268526792526,
+      "q_m_wt": 0.34341490268707275,
+      "t_quant_wt": 0.5515040159225464,
+      "d_quant_act": 0.004184277728199959,
+      "q_m_act": 0.5809125900268555,
+      "t_quant_act": 1.1640031337738037
+    },
+    "layer4.0.downsample.0": {
+      "weight_bits": 4,
+      "activation_bits": 9,
+      "weight_bits_raw": 4.000000008893731,
+      "activation_bits_raw": 9.000000015941083,
+      "d_quant_wt": 0.11629226058721542,
+      "q_m_wt": 0.755563497543335,
+      "t_quant_wt": 0.7340167164802551,
+      "d_quant_act": 0.0035075158812105656,
+      "q_m_act": 0.901928186416626,
+      "t_quant_act": 1.0810235738754272
+    },
+    "layer4.1.conv1": {
+      "weight_bits": 6,
+      "activation_bits": 10,
+      "weight_bits_raw": 6.0000000563558835,
+      "activation_bits_raw": 10.000000095320084,
+      "d_quant_wt": 0.01444536168128252,
+      "q_m_wt": 0.26547086238861084,
+      "t_quant_wt": 0.6057640314102173,
+      "d_quant_act": 0.0007749642827548087,
+      "q_m_act": 0.4659867584705353,
+      "t_quant_act": 1.2131041288375854
+    },
+    "layer4.1.conv2": {
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "weight_bits_raw": 3.999999968617751,
+      "activation_bits_raw": 7.9999999325997875,
+      "d_quant_wt": 0.052985962480306625,
+      "q_m_wt": 0.27444154024124146,
+      "t_quant_wt": 0.7670572996139526,
+      "d_quant_act": 0.00323468423448503,
+      "q_m_act": 0.5030479431152344,
+      "t_quant_act": 1.2948275804519653
+    },
+    "fc": {
+      "weight_bits": 4,
+      "activation_bits": 6,
+      "weight_bits_raw": 3.9999999867826883,
+      "activation_bits_raw": 6.00000001594859,
+      "d_quant_wt": 0.029680471867322922,
+      "q_m_wt": 0.0845157727599144,
+      "t_quant_wt": 0.6359660625457764,
+      "d_quant_act": 0.003380482317879796,
+      "q_m_act": 0.09843827784061432,
+      "t_quant_act": 0.9730081558227539
+    }
+  }
+}

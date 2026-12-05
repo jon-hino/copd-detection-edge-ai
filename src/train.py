@@ -17,7 +17,15 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-from dataset import RespiratoryDataset, load_metadata, split_metadata
+from dataset import (
+    RespiratoryDataset,
+    load_metadata,
+    split_metadata,
+    split_leave_one_dataset_out,
+    load_saved_splits,
+    smoke_subset,
+    HOLDOUT_DATASETS
+)
 from models.resnet import get_resnet18_pretrained
 from models.efficientat import get_efficientat
 from models.ast import get_ast
@@ -153,7 +161,29 @@ def main():
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--run_name", type=str, required=True)
 
+    # Reuses another run's saved splits; --seed then only changes training
+    parser.add_argument("--split_from", type=str, default=None)
+
+    # Tests on one whole dataset and trains on the other two
+    parser.add_argument(
+        "--holdout_dataset",
+        choices=list(HOLDOUT_DATASETS),
+        default=None
+    )
+
+    # Tiny one-epoch run to check the pipeline end to end
+    parser.add_argument("--smoke", action="store_true")
+
     args = parser.parse_args()
+
+    if args.split_from and args.holdout_dataset:
+        parser.error("--split_from and --holdout_dataset cannot be combined")
+
+    if args.holdout_dataset and args.dataset != "combined":
+        parser.error("--holdout_dataset needs --dataset combined")
+
+    if args.smoke:
+        args.epochs = 1
 
     set_seed(args.seed)
 
@@ -177,9 +207,25 @@ def main():
 
     metadata = load_metadata(data_dirs)
 
-    train_df, val_df, test_df = split_metadata(
-        metadata, seed=args.seed
-    )
+    if args.split_from:
+        train_df, val_df, test_df = load_saved_splits(
+            Path("results") / args.split_from
+        )
+
+    elif args.holdout_dataset:
+        train_df, val_df, test_df = split_leave_one_dataset_out(
+            metadata, args.holdout_dataset, seed=args.seed
+        )
+
+    else:
+        train_df, val_df, test_df = split_metadata(
+            metadata, seed=args.seed
+        )
+
+    if args.smoke:
+        train_df = smoke_subset(train_df)
+        val_df = smoke_subset(val_df)
+        test_df = smoke_subset(test_df)
 
     # Creates separate directory for each experiment
     run_dir = Path("results") / args.run_name

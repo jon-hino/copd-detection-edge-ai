@@ -1,0 +1,13 @@
+{
+    "model": "ast_pretrained",
+    "dataset": "combined",
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 3e-05,
+    "seed": 42,
+    "patience": 5,
+    "run_name": "ast_pretrained_lodo_kauh",
+    "split_from": null,
+    "holdout_dataset": "kauh",
+    "smoke": false
+}

@@ -1,0 +1,16 @@
+{
+    "teacher_run": "ast_pretrained_lodo_sprsound",
+    "student": "resnet",
+    "run_name": "resnet_distilled_lodo_sprsound",
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "alpha": 0.5,
+    "temp": 3.0,
+    "patience": 5,
+    "seed": 42,
+    "smoke": false,
+    "model": "resnet",
+    "dataset": "combined",
+    "teacher_model": "ast_pretrained"
+}

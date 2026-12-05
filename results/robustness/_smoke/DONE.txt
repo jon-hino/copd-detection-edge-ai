@@ -1,0 +1,32 @@
+Robustness run started Thu 12/03/2026  3:41:12.18 
+dist_ptq PASSED logs\robust_smoke_dist_ptq.log 
+dist_prune0 PASSED logs\robust_smoke_dist_prune0.log 
+dist_hybrid PASSED logs\robust_smoke_dist_hybrid.log 
+dist_geta_int8 PASSED logs\robust_smoke_dist_geta_int8.log 
+dist_geta_mixed PASSED logs\robust_smoke_dist_geta_mixed.log 
+dist_geta_finalize PASSED logs\robust_smoke_dist_geta_finalize.log 
+dist_deploy_prep PASSED logs\robust_smoke_dist_deploy_prep.log 
+dist_summary PASSED logs\robust_smoke_dist_summary.log 
+plain_ptq PASSED logs\robust_smoke_plain_ptq.log 
+plain_prune0 PASSED logs\robust_smoke_plain_prune0.log 
+plain_prune30 PASSED logs\robust_smoke_plain_prune30.log 
+plain_prune50 PASSED logs\robust_smoke_plain_prune50.log 
+plain_prune70 PASSED logs\robust_smoke_plain_prune70.log 
+plain_summary PASSED logs\robust_smoke_plain_summary.log 
+resnet_combined_s0_smoke PASSED logs\robust_smoke_resnet_combined_s0_smoke.log 
+resnet_distilled_combined_s0_smoke PASSED logs\robust_smoke_resnet_distilled_combined_s0_smoke.log 
+resnet_distilled_combined_s0_smoke_eval PASSED logs\robust_smoke_resnet_distilled_combined_s0_smoke_eval.log 
+ast_pretrained_lodo_icbhi_smoke PASSED logs\robust_smoke_ast_pretrained_lodo_icbhi_smoke.log 
+resnet_lodo_icbhi_smoke PASSED logs\robust_smoke_resnet_lodo_icbhi_smoke.log 
+resnet_distilled_lodo_icbhi_smoke PASSED logs\robust_smoke_resnet_distilled_lodo_icbhi_smoke.log 
+resnet_distilled_lodo_icbhi_smoke_eval PASSED logs\robust_smoke_resnet_distilled_lodo_icbhi_smoke_eval.log 
+ast_pretrained_lodo_kauh_smoke PASSED logs\robust_smoke_ast_pretrained_lodo_kauh_smoke.log 
+resnet_lodo_kauh_smoke PASSED logs\robust_smoke_resnet_lodo_kauh_smoke.log 
+resnet_distilled_lodo_kauh_smoke PASSED logs\robust_smoke_resnet_distilled_lodo_kauh_smoke.log 
+resnet_distilled_lodo_kauh_smoke_eval PASSED logs\robust_smoke_resnet_distilled_lodo_kauh_smoke_eval.log 
+ast_pretrained_lodo_sprsound_smoke PASSED logs\robust_smoke_ast_pretrained_lodo_sprsound_smoke.log 
+resnet_lodo_sprsound_smoke PASSED logs\robust_smoke_resnet_lodo_sprsound_smoke.log 
+resnet_distilled_lodo_sprsound_smoke PASSED logs\robust_smoke_resnet_distilled_lodo_sprsound_smoke.log 
+resnet_distilled_lodo_sprsound_smoke_eval PASSED logs\robust_smoke_resnet_distilled_lodo_sprsound_smoke_eval.log 
+summary PASSED logs\robust_smoke_summary.log 
+Finished Thu 12/03/2026  3:56:58.68, 0 stage(s) failed 

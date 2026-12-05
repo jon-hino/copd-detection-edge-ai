@@ -209,7 +209,30 @@ def plot_pareto(df):
     plt.close(fig)
 
 
+def tables_only():
+    """summary.csv and pairwise_comparisons.csv for any ResNet run (COMPRESSION_RUN).
+
+    Skips the LEAN reference rows, lean_vs_resnet.csv and both figures: those
+    carry titles and comparisons written for resnet_icbhi and its test chunks.
+    """
+    S.reference_rows = lambda: []
+    S.NOTES.pop("fp32_baseline", None)   # that note describes the resnet_icbhi run
+    df = S.build_summary()
+    show = df[["method", "deployable", "macro_f1", "macro_f1_ci95_lo", "macro_f1_ci95_hi",
+               "sensitivity", "specificity", "params_nonzero", "size_kb", "flops", "bops",
+               "flash_kb_est", "ram_kb_est", "fits_pico2"]].copy()
+    show["flops"] = (show["flops"] / 1e6).round(2)
+    show["bops"] = (show["bops"] / 1e6).round(2)
+    with pd.option_context("display.width", 280, "display.max_colwidth", 44):
+        print(show.round(3).to_string(index=False))
+        print()
+        print(pairwise().round(3).to_string(index=False))
+    print("\nwrote summary.csv and pairwise_comparisons.csv in", OUT)
+
+
 def main():
+    if "--tables-only" in sys.argv:
+        return tables_only()
     S.FAMILY["reference"] = ("#8a8a8a", "X", "LEAN (earlier benchmark, for scale)")
     df = S.build_summary()
     plot_pareto(df)
