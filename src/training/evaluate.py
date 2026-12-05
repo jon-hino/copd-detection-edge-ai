@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -9,8 +10,12 @@ import torch.nn as nn
 
 from torch.utils.data import DataLoader
 
-from dataset import RespiratoryDataset
-from train import evaluate
+SRC = Path(__file__).resolve().parents[1]
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from data_processing.dataset import RespiratoryDataset
+from training.train import evaluate
 
 from models.resnet import get_resnet18_pretrained
 from models.efficientat import get_efficientat

@@ -17,7 +17,7 @@ rem PASSED, FAILED or SKIPPED. Training stages whose run already has a
 rem test_metrics.json are skipped, so the file can be re-run after a failure; a
 rem run folder left without test_metrics.json is deleted and trained again.
 setlocal EnableDelayedExpansion
-cd /d C:\Users\teamdev\copd-detection-edge-ai
+cd /d "%~dp0.."
 
 set "PYTHONIOENCODING=utf-8"
 set "COMPRESSION_MODEL=resnet"
@@ -69,19 +69,19 @@ set "COMPRESSION_RUN="
 
 rem ---- 3. training seeds on the seed-42 split (teacher: ast_pretrained_combined) -
 for %%S in (%SEEDS%) do (
-    call :train   resnet_combined_s%%S%SFX% "src\train.py --model resnet --dataset combined --seed %%S --split_from ast_pretrained_combined"
+    call :train   resnet_combined_s%%S%SFX% "src\training\train.py --model resnet --dataset combined --seed %%S --split_from ast_pretrained_combined"
     call :distill resnet_distilled_combined_s%%S%SFX% "--teacher_run ast_pretrained_combined --student resnet --seed %%S"
 )
 
 rem ---- 4. leave one dataset out: train on two datasets, test on the third --------
 for %%H in (icbhi kauh sprsound) do (
-    call :train   ast_pretrained_lodo_%%H%SFX% "src\train.py --model ast_pretrained --dataset combined --holdout_dataset %%H --batch_size 16 --lr 3e-05"
-    call :train   resnet_lodo_%%H%SFX% "src\train.py --model resnet --dataset combined --holdout_dataset %%H"
+    call :train   ast_pretrained_lodo_%%H%SFX% "src\training\train.py --model ast_pretrained --dataset combined --holdout_dataset %%H --batch_size 16 --lr 3e-05"
+    call :train   resnet_lodo_%%H%SFX% "src\training\train.py --model resnet --dataset combined --holdout_dataset %%H"
     call :distill resnet_distilled_lodo_%%H%SFX% "--teacher_run ast_pretrained_lodo_%%H%SFX% --student resnet"
 )
 
 rem ---- 5. tables -----------------------------------------------------------------
-call :run summary "%MAIN%" "src\robustness_summary.py%SMOKE%"
+call :run summary "%MAIN%" "src\analysis\robustness_summary.py%SMOKE%"
 
 echo Finished %DATE% %TIME%, %NFAIL% stage(s) failed >> "%TMP_DONE%"
 move /y "%TMP_DONE%" "%DONE%" > nul
@@ -103,8 +103,8 @@ rem ---- :distill <run name> "<distill.py args>" -------------------------------
 if "%~1"=="" exit /b 1
 call :fresh %~1
 if errorlevel 1 exit /b 0
-call :run %~1 "%MAIN%" "src\distill.py %~2 --run_name %~1%SMOKE%"
-if exist "results\%~1\best_model.pt" call :run %~1_eval "%MAIN%" "src\evaluate.py --run_name %~1"
+call :run %~1 "%MAIN%" "src\training\distill.py %~2 --run_name %~1%SMOKE%"
+if exist "results\%~1\best_model.pt" call :run %~1_eval "%MAIN%" "src\training\evaluate.py --run_name %~1"
 exit /b 0
 
 rem ---- :fresh <run name>: errorlevel 1 when the run is already finished ----------

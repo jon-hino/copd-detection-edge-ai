@@ -49,7 +49,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from dataset import RespiratoryDataset  # noqa: E402
+from data_processing.dataset import RespiratoryDataset  # noqa: E402
 from models.ast import get_ast  # noqa: E402
 from models.ast_pretrained import get_ast_pretrained  # noqa: E402
 from models.ssast import get_ssast_tiny, get_ssast_small, get_ssast_base

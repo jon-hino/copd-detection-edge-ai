@@ -1,7 +1,7 @@
 # GETA (https://github.com/microsoft/GETA) imports torch.onnx internals that were
 # removed from recent PyTorch, so it gets its own environment.
 #
-#   conda env create -f environment-geta.yml
+#   conda env create -f envs/environment-geta.yml
 #   git clone https://github.com/microsoft/geta.git third_party/geta
 #   conda run -n copd-geta python src/compression/run_geta.py --config int8
 #   conda run -n copd-geta python src/compression/run_geta.py --config mixed

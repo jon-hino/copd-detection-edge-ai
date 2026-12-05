@@ -8,7 +8,7 @@ rem Each stage logs to logs\resnet_comp_<stage>.log. A failed stage does not sto
 rem the run. The last step writes results\compression_resnet\DONE.txt listing
 rem every stage as PASSED or FAILED with its log path.
 setlocal EnableDelayedExpansion
-cd /d C:\Users\teamdev\copd-detection-edge-ai
+cd /d "%~dp0.."
 
 set "PYTHONIOENCODING=utf-8"
 set "COMPRESSION_MODEL=resnet"

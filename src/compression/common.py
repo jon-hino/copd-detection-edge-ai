@@ -5,8 +5,9 @@ The model under test is chosen by the COMPRESSION_MODEL environment variable
 A batch is always (*inputs, label): LEAN takes (wave, mel), ResNet18 takes one
 input x = mel.unsqueeze(1), shape [B, 1, 128, 157].
 
-Everything here reuses the existing pipeline (src/dataset.py, src/train.py,
-src/models/lean.py). Nothing in the baseline code or results is modified.
+Everything here reuses the existing pipeline (src/data_processing/dataset.py,
+src/training/train.py, src/models/lean.py). Nothing in the baseline code or
+results is modified.
 
 Run all compression scripts from the repository root, e.g.
     python src/compression/run_ptq.py
@@ -29,7 +30,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.append(str(SRC))  # appended so src/compression modules win
 
-from dataset import RespiratoryDataset  # noqa: E402
+from data_processing.dataset import RespiratoryDataset  # noqa: E402
 from models.efficientat import get_efficientat  # noqa: E402
 from models.lean import LEAN  # noqa: E402
 
@@ -309,7 +310,7 @@ def finetune(model, epochs=8, lr=1e-4, patience=3, batch_size=None, optimizer=No
     max_steps: stop each epoch after this many batches (smoke tests only).
     Returns the per-epoch history list.
     """
-    from train import evaluate as val_evaluate  # existing validation routine
+    from training.train import evaluate as val_evaluate  # existing validation routine
 
     set_seed(seed)
     model.to(DEVICE)

@@ -1,7 +1,7 @@
 # TensorFlow environment for the Pico 2 / TensorFlow Lite Micro path. Kept apart
 # from copd-decoder so TensorFlow cannot disturb the PyTorch install.
 #
-#   conda env create -f environment-tflite.yml
+#   conda env create -f envs/environment-tflite.yml
 #   conda run -n copd-tflite python src/compression/pico_convert.py convert
 #
 # onnx2tf is listed because the brief asked for it; pico_convert.py records why

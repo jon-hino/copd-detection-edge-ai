@@ -1,8 +1,8 @@
 """Robustness tables: per-dataset scores, training seeds, leave-one-dataset-out,
 and distilled vs plain ResNet18 under the same compression recipe.
 
-    python src/robustness_summary.py            (after run_robustness.bat)
-    python src/robustness_summary.py --smoke    (tiny *_smoke runs)
+    python src/analysis/robustness_summary.py            (after scripts/run_robustness.bat)
+    python src/analysis/robustness_summary.py --smoke    (tiny *_smoke runs)
 
 Runs that are missing are skipped and listed at the end. For every FP32 run it
 scores, it writes predictions_test.csv next to that run's test_metrics.json;
@@ -20,6 +20,7 @@ same procedure as src/compression/evaluate.py.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,9 +29,13 @@ import torch
 from scipy.stats import rankdata
 from torch.utils.data import DataLoader
 
-from dataset import HOLDOUT_DATASETS, RespiratoryDataset
-from distill import build_model
-from train import forward_batch
+SRC = Path(__file__).resolve().parents[1]
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from data_processing.dataset import HOLDOUT_DATASETS, RespiratoryDataset
+from training.distill import build_model
+from training.train import forward_batch
 
 RESULTS = Path("results")
 SEEDS = [42, 0, 1, 2, 3]            # 42 is the original pair of runs

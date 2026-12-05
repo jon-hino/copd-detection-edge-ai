@@ -5,6 +5,8 @@ from pathlib import Path
 
 import kagglehub
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def download_icbhi():
     """
@@ -12,7 +14,7 @@ def download_icbhi():
     """
     cache_path = Path(kagglehub.dataset_download("vbookshelf/respiratory-sound-database"))
 
-    target_dir = Path("data/ICBHIdata")
+    target_dir = ROOT / "data" / "ICBHIdata"
     target_dir.mkdir(parents=True, exist_ok=True)
     shutil.copytree(cache_path, target_dir, dirs_exist_ok=True)
     print(f"ICBHI dataset ready at: {target_dir.resolve()}")
@@ -27,7 +29,7 @@ def download_kauh():
     cache_path = Path(kagglehub.dataset_download("arashnic/lung-dataset"))
 
     # Copy files to data folder
-    target_dir = Path("data/KAUH")
+    target_dir = ROOT / "data" / "KAUH"
     target_dir.mkdir(parents=True, exist_ok=True)
     shutil.copytree(cache_path, target_dir, dirs_exist_ok=True)
 
@@ -46,7 +48,7 @@ def download_sprsound():
     Maintains the original WAV and JSON annotation folders.
     """
     # Establish download directory
-    target_dir = Path("data/SPRSound")
+    target_dir = ROOT / "data" / "SPRSound"
     target_dir.parent.mkdir(parents=True, exist_ok=True)
 
     # Download only the BioCAS2022 directory

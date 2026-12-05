@@ -1,6 +1,7 @@
 import argparse
-import random
 import json
+import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,11 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-from dataset import (
+SRC = Path(__file__).resolve().parents[1]
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from data_processing.dataset import (
     RespiratoryDataset,
     load_metadata,
     split_metadata,

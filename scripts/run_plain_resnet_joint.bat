@@ -13,7 +13,7 @@ rem Each stage logs to logs\plain_joint_<stage>.log. A failed stage does not sto
 rem the run. The last step writes results\compression_resnet_combined\DONE.txt
 rem listing every stage as PASSED or FAILED (7 stage lines in a full run).
 setlocal EnableDelayedExpansion
-cd /d C:\Users\teamdev\copd-detection-edge-ai
+cd /d "%~dp0.."
 
 set "PYTHONIOENCODING=utf-8"
 set "COMPRESSION_MODEL=resnet"
@@ -46,7 +46,7 @@ call :run geta_finalize "%MAIN%" "src\compression\geta_finalize_resnet.py%SMOKE%
 call :run deploy_prep   "%MAIN%" "src\compression\deploy_prep_resnet.py%SMOKE%"
 call :run summary       "%MAIN%" "src\compression\summarize_resnet.py --tables-only%SMOKE%"
 set "COMPRESSION_RUN="
-if not defined SMOKE call :run robustness_tables "%MAIN%" "src\robustness_summary.py"
+if not defined SMOKE call :run robustness_tables "%MAIN%" "src\analysis\robustness_summary.py"
 
 echo Finished %DATE% %TIME%, %NFAIL% stage(s) failed >> "%TMP_DONE%"
 move /y "%TMP_DONE%" "%DONE%" > nul

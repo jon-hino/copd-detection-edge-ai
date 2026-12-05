@@ -6,11 +6,12 @@ on its exact `train_split.csv` and trains a smaller student model (`resnet`,
 class-weighted cross-entropy and temperature-scaled KL divergence.
 
 Outputs `config.json`, `*_split.csv`, `history.json`, and `best_model.pt` under
-`results/<run_name>/`; run `src/evaluate.py --run_name <run_name>` afterward to
+`results/<run_name>/`; run `src/training/evaluate.py --run_name <run_name>` afterward to
 compute `test_metrics.json`.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,14 +21,18 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from dataset import RespiratoryDataset, smoke_subset
+SRC = Path(__file__).resolve().parents[1]
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from data_processing.dataset import RespiratoryDataset, smoke_subset
 from models.ast import get_ast
 from models.ast_pretrained import get_ast_pretrained
 from models.efficientat import get_efficientat
 from models.lean import LEAN
 from models.resnet import get_resnet18_pretrained
 from models.ssast import get_ssast_base, get_ssast_small, get_ssast_tiny
-from train import evaluate, forward_batch, set_seed
+from training.train import evaluate, forward_batch, set_seed
 
 STUDENT_CHOICES = ["resnet", "efficientat", "lean", "ssast_tiny", "ssast_small"]
 
@@ -261,7 +266,7 @@ def main():
             print("Early stopping")
             break
 
-    print(f"\nTraining complete. Run `python src/evaluate.py --run_name {args.run_name}` to score the test split.")
+    print(f"\nTraining complete. Run `python src/training/evaluate.py --run_name {args.run_name}` to score the test split.")
 
 
 if __name__ == "__main__":
