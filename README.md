@@ -1,13 +1,14 @@
 # COPD & Abnormal Lung-Sound Detection for Edge AI
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](docs/hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf)
 [![Python 3.10 / 3.11](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB.svg)](environment.yml)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
 [![Deployment: ONNX & TFLite Micro](https://img.shields.io/badge/Edge-ONNX%20INT8%20%7C%20TFLite%20Micro-009688.svg)](docs/DEPLOY.md)
 
 An end-to-end research and deployment pipeline for **abnormal respiratory sound detection** on resource-constrained microcontrollers (**STM32N6** with Neural-ART NPU and **Raspberry Pi Pico 2**). The repository spans multi-dataset respiratory audio preprocessing, baseline and self-supervised audio transformer training, cross-architecture knowledge distillation, structured/unstructured pruning, quantization-aware training, RepQ-ViT transformer quantization, and microcontroller artifact generation.
 
-> **Project Context & Scope:** Developed in collaboration with **Zak Hashmi** and **Eugenia Sung** for **ELEC 482**.  
+> **Paper:** *Modern Quantization Algorithms and Knowledge Distillation Techniques Improve Compression on Lung Disease Detection Models* — Zak Hashmi, Jonathan Hinojosa, Eugenia Sung (Rice University, ELEC 482) · [**Read the PDF**](docs/hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf)  
 > **Task Definition:** Models classify 5-second bandpass-filtered respiratory audio windows (2.5 s overlap) into **normal (`0`)** vs. **abnormal lung sounds (`1` — crackles, wheezes, or other adventitious sounds)**. Labels indicate abnormal sound presence rather than a direct clinical COPD diagnosis.
 
 ---
@@ -31,6 +32,7 @@ An end-to-end research and deployment pipeline for **abnormal respiratory sound 
   - [3. Compression & Microcontroller Export](#3-compression--microcontroller-export)
   - [4. Analysis & Robustness Tables](#4-analysis--robustness-tables)
 - [Documentation](#documentation)
+- [Citation](#citation)
 - [License & Acknowledgements](#license--acknowledgements)
 
 ---
@@ -38,12 +40,13 @@ An end-to-end research and deployment pipeline for **abnormal respiratory sound 
 ## Key Findings
 
 1. **Multi-dataset scaling & knowledge distillation boost compact CNNs:** Training on the combined 3-dataset corpus (502 patients, 14,835 chunks) instead of ICBHI alone lifts ResNet18 test macro-F1 from **0.646** to **0.725** (and **0.737 ± 0.010** across 5 seeds). Distilling from a fine-tuned pretrained Audio Spectrogram Transformer (`ast_pretrained_combined`, **0.761** macro-F1) improves ResNet18 further to **0.747 ± 0.018** across 5 seeds (best seed: **0.764**, matching the 85.4M-parameter teacher at ~1/8th the parameters).
-2. **Sequential structured pruning + INT8 PTQ beats joint compression on deployable hardware metrics:** Across both **LEAN** (CNN + BiLSTM) and **ResNet18** (all-convolutional), standard **structured channel pruning → fine-tune → INT8 PTQ** defines the deployable Pareto frontier:
-   - On **distilled ResNet18 (combined)**, INT8 PTQ preserves accuracy (**0.744** vs. **0.746** FP32) at 4× smaller size (**11.29 MB**), and 30% structured pruning + INT8 maintains **0.742** macro-F1 at **5.55 MB** (2× fewer FLOPs). Pruning 70% shrinks ResNet18 by **42×** to **1.06 MB** and **65.9 M FLOPs** (10.7× reduction) at **0.678** macro-F1 on combined (and **0.611** vs. **0.645** on ICBHI).
-   - On **LEAN (ICBHI)**, 70% structured pruning + INT8 reaches **42.5 KB ONNX** (14× smaller) and **6.9 M FLOPs** (7.3× fewer) — and **30 KB** as a full-INT8 `.tflite` for Pico 2 — without measurable accuracy loss.
+2. **Sequential structured pruning + INT8 PTQ vs. joint compression:**
+   - **STM32N6 compiler results (ST Edge AI Core 4.1 on distilled ResNet18):** Every deployable INT8 model maps 100% of execution epochs to the Neural-ART NPU. **GETA-INT8** retains the highest accuracy at small storage (**0.735** macro-F1 at **1.97 MiB** flash, 5.4× smaller than INT8 PTQ), whereas **structured pruning** is the only method that shrinks flash, peak RAM, and MACs together (**Prune 70%**: **0.95 MiB** flash, **100 KiB** RAM, **66 M MACs** — 11.2×, 4.8×, and 10.7× reductions vs. INT8 PTQ at **0.678** macro-F1; **Prune 30%**: **0.742** macro-F1 at **5.20 MiB** / **327 KiB** / **346 M MACs**).
+   - **Distillation improves compression robustness:** Under compression, the AST-distilled ResNet18 outperforms the plain ResNet18 in 6 of 9 compressed configurations, with statistically significant gains under **30% pruning (`+0.040`)** and **GETA-mixed (`+0.049`)**.
+   - **On LEAN (ICBHI):** 70% structured pruning + INT8 reaches **42.5 KB ONNX** (14× smaller) and **6.9 M FLOPs** (7.3× fewer) — and **30 KB** as a full-INT8 `.tflite` for Pico 2 — without measurable accuracy loss.
 3. **Theory vs. deployment gap in joint compression:**
-   - **Hybrid (unstructured pruning + QAT)** reaches 60% global sparsity with strong accuracy (**0.728** combined distilled / **0.646** ICBHI ResNet18), but standard dense INT8 MCU kernels store and multiply every zero, yielding the exact same artifact size and FLOPs as plain INT8 PTQ.
-   - **GETA** targets parameter-heavy late layers (`fc1` on LEAN, `layer4` on ResNet18) rather than FLOP-heavy early/recurrent layers, leaving FLOPs and peak activation RAM higher than uniform pruning; its `construct_subnet()` export also fails without manual channel slicing, and **GETA-mixed** relies on learned non-linear power activations ($|x|^t$) that collapse when exported to standard INT8 kernels (**0.650 → 0.473** on ICBHI ResNet18).
+   - **Hybrid (unstructured pruning + QAT)** reaches 60% global sparsity with strong accuracy (**0.728** combined distilled / **0.646** ICBHI ResNet18), but standard dense NPU/MCU kernels store and multiply every zero, yielding the exact same flash (`10.64 MiB`), RAM (`476 KiB`), and MACs (`709 M`) as plain INT8 PTQ.
+   - **GETA** targets parameter-heavy late layers (`fc1` on LEAN, `layer4` on ResNet18) rather than FLOP/activation-heavy early layers, leaving peak RAM unchanged (`476 KiB` on ResNet18); its `construct_subnet()` export also fails without manual channel slicing, and **GETA-mixed** relies on learned non-linear power activations ($|x|^t$) that lose accuracy when exported to standard INT8 kernels (**0.722 → 0.694** on combined distilled; **0.650 → 0.473** on ICBHI ResNet18).
 4. **RepQ-ViT scales AST down to W6A6:** Scale-reparameterized PTQ preserves `ast_pretrained_combined` (**0.761** FP32 → **0.758** W8A8, **0.754** W6A6) and `ssast_small_combined` (**0.710** FP32 → **0.715** W8A8, **0.704** W6A6), before collapsing at W4A4.
 5. **Cross-dataset domain shift remains severe:** Under Leave-One-Dataset-Out (LODO) evaluation, all models drop substantially when tested on an unseen clinical corpus (e.g., macro-F1 drops to **0.352–0.412** when holding out SPRSound), underscoring microphone and label-granularity differences across cohorts.
 
@@ -180,11 +183,26 @@ Scale-reparameterized Post-Training Quantization ([`src/compression/run_repq_ast
 
 ## Hardware Deployment Targets
 
-> **Verification Status:** All `.onnx`, `.tflite`, and C-array (`.cc`/`.h`) artifacts were generated and verified on host using ONNX Runtime and the TFLite reference interpreter. On-board flashing, `stedgeai analyze` reports, and wall-clock MCU latency measurements are documented as step-by-step protocols awaiting physical hardware runs (`measured_latency.csv` templates are ready for population).
+> **Verification Status:** All `.onnx`, `.tflite`, and C-array (`.cc`/`.h`) artifacts were verified on host using ONNX Runtime and the TFLite reference interpreter, and the deployable INT8 **distilled ResNet18** models were compiled with **ST Edge AI Core 4.1** for the STM32N6 (results below, reported in [the paper](docs/hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf)). Physical on-board inference latency, power/energy measurements, and Pico 2 TFLite Micro arena measurements remain future work (`measured_latency.csv` templates are ready for population).
+
+### STM32N6 Compiler Cost (`ST Edge AI Core 4.1`, Distilled ResNet18)
+
+All epochs of every deployable INT8 ResNet18 configuration mapped onto the **Neural-ART NPU** with zero CPU fallback:
+
+| Model | Macro-F1 | MACs (M) | Flash (MiB) | RAM (KiB) | NPU Epochs |
+|---|---|---|---|---|---|
+| `INT8 PTQ` | 0.744 | 709 | 10.64 | 476 | 23 |
+| `Hybrid` (60% unstructured) | 0.728 | 709 | 10.64 | 476 | 23 |
+| `Prune 30%` | **0.742** | 346 | 5.20 | 327 | 21 |
+| `GETA-INT8` | 0.735 | 396 | 1.97 | 476 | 29 |
+| `Prune 50%` | 0.705 | 182 | 2.66 | 238 | 23 |
+| `Prune 70%` | 0.678 | **66** | **0.95** | **100** | 20 |
+
+### Target Board Overview
 
 | Target Board | MCU / Accelerator | Memory | Runtime / Format | Key Notes | Guide |
 |---|---|---|---|---|---|
-| **STM32N6 (`NUCLEO-N657X0-Q`)** | Cortex-M55 @ 800 MHz + **Neural-ART NPU** | 64 MB Octo-SPI Flash, 4.2 MB SRAM | ST Edge AI Core (`stedgeai`) / INT8 QDQ ONNX | All ResNet18 INT8 variants map cleanly to Conv/Add/Pool/Gemm NPU ops; LEAN's BiLSTM remains FP32 on CPU (with `_unidir.onnx` twins provided if BiLSTM import fails). | [`DEPLOY_resnet.md`](docs/DEPLOY_resnet.md), [`DEPLOY.md`](docs/DEPLOY.md) |
+| **STM32N6 (`NUCLEO-N657X0-Q`)** | Cortex-M55 @ 800 MHz + **Neural-ART NPU** | Ext. Octo-SPI Flash, 4.2 MB SRAM | ST Edge AI Core (`stedgeai`) / INT8 QDQ ONNX | All ResNet18 INT8 variants compile 100% to NPU epochs; LEAN's BiLSTM remains FP32 on CPU (with `_unidir.onnx` twins provided if BiLSTM import fails). | [`DEPLOY_resnet.md`](docs/DEPLOY_resnet.md), [`DEPLOY.md`](docs/DEPLOY.md) |
 | **Raspberry Pi Pico 2** | RP2350 Cortex-M33 @ 150 MHz (no NPU) | 4 MB Flash, 520 KB SRAM | TensorFlow Lite Micro (`pico-tflmicro`) / Full-INT8 `.tflite` & `.cc` | LEAN rebuilt in Keras (`src/compression/pico_convert.py`) for fused `UNIDIRECTIONAL_SEQUENCE_LSTM` INT8 quantization: **Prune 70%** = 30 KB flash / ~201 KB arena (0.566 macro-F1); **Prune 50%** = 54 KB / ~274 KB arena (0.568). | [`DEPLOY_PICO.md`](docs/DEPLOY_PICO.md) |
 
 ---
@@ -198,6 +216,7 @@ copd-detection-edge-ai/
 │   ├── environment-geta.yml        # Isolated PyTorch 2.3.1 env for GETA (copd-geta)
 │   └── environment-tflite.yml      # Isolated TensorFlow 2.21 env for Pico 2 TFLite export (copd-tflite)
 ├── docs/
+│   ├── hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf  # Project paper (IEEE format)
 │   ├── FULL_RESULTS.md             # Complete machine-generated benchmark tables
 │   ├── FINDINGS.md                 # LEAN compression analysis & tool workarounds
 │   ├── FINDINGS_resnet.md          # ResNet18 compression analysis & LEAN comparison
@@ -393,11 +412,28 @@ python src/analysis/robustness_summary.py
 
 ## Documentation
 
+- [`docs/hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf`](docs/hashmi_hinojosa_sung_2026_edge_lung_sound_compression.pdf) — Full IEEE-format paper (*Modern Quantization Algorithms and Knowledge Distillation Techniques Improve Compression on Lung Disease Detection Models*)
 - [`docs/FULL_RESULTS.md`](docs/FULL_RESULTS.md) — Complete tables across all baselines, seeds, LODO splits, compression sweeps, and RepQ-ViT runs
 - [`docs/FINDINGS.md`](docs/FINDINGS.md) — LEAN compression benchmark findings & tool-level findings
 - [`docs/FINDINGS_resnet.md`](docs/FINDINGS_resnet.md) — ResNet18 compression findings & comparison against LEAN
 - [`docs/DEPLOY_resnet.md`](docs/DEPLOY_resnet.md) & [`docs/DEPLOY.md`](docs/DEPLOY.md) — STM32N6 (`NUCLEO-N657X0-Q`) deployment and `stedgeai` profiling instructions
 - [`docs/DEPLOY_PICO.md`](docs/DEPLOY_PICO.md) — Raspberry Pi Pico 2 (`pico-tflmicro`) build and benchmarking guide
+
+---
+
+## Citation
+
+If you find this code or paper useful in your work, please cite:
+
+```bibtex
+@misc{hashmi2026lungcompression,
+  title  = {Modern Quantization Algorithms and Knowledge Distillation Techniques Improve Compression on Lung Disease Detection Models},
+  author = {Hashmi, Zak and Hinojosa, Jonathan and Sung, Eugenia},
+  year   = {2026},
+  note   = {ELEC 482, Department of Electrical and Computer Engineering, Rice University},
+  url    = {https://github.com/jon-hino/copd-detection-edge-ai}
+}
+```
 
 ---
 
